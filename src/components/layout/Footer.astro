@@ -1,0 +1,37 @@
+---
+const currentYear = new Date().getFullYear();
+---
+<footer class="border-t border-[var(--color-border)] mt-24">
+  <div class="mx-auto max-w-7xl px-6 md:px-10 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-[var(--color-text-muted)] font-mono">
+      © {currentYear} YC Company. All works built in-house.
+    </p>
+    <div class="flex items-center gap-4 text-xs text-[var(--color-text-muted)] font-mono">
+      <span id="kst-clock" aria-live="polite">--:--:-- KST</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function updateKSTClock() {
+    const el = document.getElementById("kst-clock");
+    if (!el) return;
+    const now = new Date();
+    const kst = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const get = (type: string) => kst.find((p) => p.type === type)?.value ?? "";
+    const dateStr = `${get("year")}.${get("month")}.${get("day")}`;
+    const timeStr = `${get("hour")}:${get("minute")}:${get("second")}`;
+    el.textContent = `${dateStr} / KST ${timeStr}`;
+  }
+  updateKSTClock();
+  setInterval(updateKSTClock, 1000);
+</script>

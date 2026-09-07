@@ -1,0 +1,83 @@
+/* Variable fonts - self-hosted via Fontsource */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/quicksand";
+
+@import "tailwindcss";
+
+@theme {
+  /* 배경 계층 */
+  --color-base: #0A0A0F;
+  --color-surface: #12121A;
+  --color-elevated: #1A1A26;
+  --color-border: #2A2A3A;
+
+  /* 텍스트 */
+  --color-text-primary: #F5F5FA;
+  --color-text-secondary: #A0A0B8;
+  --color-text-muted: #6B6B85;
+
+  /* 액센트 (Cyber Neon) */
+  --color-accent-cyan: #00D4FF;
+  --color-accent-purple: #9D5CFF;
+
+  /* 폰트 */
+  --font-sans: "Geist Variable", "Pretendard Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Pretendard Variable", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Pretendard Variable", system-ui, sans-serif;
+
+  /* 브레이크포인트 커스텀 */
+  --breakpoint-3xl: 1920px;
+}
+
+/* 기본 리셋 */
+html {
+  background: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 앵커 이동 시 fixed nav에 가리지 않도록 offset */
+section[id],
+[id]:not(html):not(body) {
+  scroll-margin-top: 80px;
+}
+
+/* 한글 어절 단위 줄바꿈 */
+html,
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, blockquote, li, dd, dt,
+span, a, div, article, section {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+pre, code, kbd {
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+pre {
+  overflow-x: auto;
+}
+
+/* prefers-reduced-motion 존중 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,339 @@
+---
+// ContactCTA - 사이트 마지막 CTA 섹션 (STEP 9)
+// - 다크 배경 + 중앙 시안 radial 발광 (pulse 애니메이션)
+// - 초대형 헤드라인 (영문 기본, 시안→보라 그라디언트)
+// - 자석 버튼 2개: 카톡 오픈채팅 + 이메일
+// - 응답 시간 뱃지 (초록 점 깜빡임)
+// - 다국어 준비: EN 기본 렌더링, KO는 data 속성에 저장 (STEP 9.5+ 스위처 활용)
+
+const KAKAO_URL = "https://open.kakao.com/o/sEe0gGwi";
+const EMAIL = "yc.company12@gmail.com";
+
+// 다국어 텍스트 (지금은 EN 렌더링, KO는 STEP 9.5+에서 언어 스위처 활용)
+const TEXTS = {
+  en: {
+    sectionLabel: "[ 007 ] contact",
+    headline: "Let's build",
+    headlineHighlight: "something together.",
+    subtext: "Have a project in mind? I'm ready to build with you.",
+    responseTime: "Fast response · avg 2 hours",
+    kakaoLabel: "KakaoTalk Chat",
+    kakaoSubtext: "Open chat · Anonymous OK",
+    emailLabel: "Send Email",
+    emailSubtext: EMAIL,
+  },
+  ko: {
+    sectionLabel: "[ 007 ] 연락",
+    headline: "다음 프로젝트",
+    headlineHighlight: "같이 만들어봐요.",
+    subtext: "생각하고 계신 프로젝트가 있다면, 함께 만들 준비가 되어 있습니다.",
+    responseTime: "빠른 응답 · 평균 2시간",
+    kakaoLabel: "카톡 오픈채팅",
+    kakaoSubtext: "익명 상담 가능",
+    emailLabel: "이메일 보내기",
+    emailSubtext: EMAIL,
+  },
+};
+
+const t = TEXTS.en;
+---
+
+<section
+  id="contact-cta"
+  class="contact-cta-section relative w-full overflow-hidden"
+  aria-label="Contact"
+  data-lang-en={JSON.stringify(TEXTS.en)}
+  data-lang-ko={JSON.stringify(TEXTS.ko)}
+>
+  <!-- ===== 배경 레이어 ===== -->
+  <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <!-- 베이스 다크 -->
+    <div class="absolute inset-0 bg-[#0A0A0F]"></div>
+
+    <!-- 중앙 시안 발광 (pulse 애니메이션 대상) -->
+    <div class="cta-glow-main"></div>
+
+    <!-- 보조 보라 발광 (우상단) -->
+    <div
+      class="absolute opacity-50"
+      style="width:700px;height:700px;right:0;top:0;transform:translate(30%,-30%);background:radial-gradient(circle,rgba(157,92,255,0.3) 0%,rgba(157,92,255,0) 60%);filter:blur(50px);"
+    ></div>
+
+    <!-- 보조 시안 발광 (좌하단) -->
+    <div
+      class="absolute opacity-50"
+      style="width:700px;height:700px;left:0;bottom:0;transform:translate(-30%,30%);background:radial-gradient(circle,rgba(0,212,255,0.25) 0%,rgba(0,212,255,0) 60%);filter:blur(50px);"
+    ></div>
+
+    <!-- 미묘한 그리드 -->
+    <div
+      class="absolute inset-0 opacity-[0.035]"
+      style="background-image:linear-gradient(rgba(255,255,255,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.5) 1px,transparent 1px);background-size:80px 80px;"
+    ></div>
+  </div>
+
+  <!-- ===== 콘텐츠 ===== -->
+  <div class="relative z-10 mx-auto max-w-7xl xl:max-w-[1600px] px-6 md:px-10 lg:px-16 xl:px-20 py-32 md:py-44 lg:py-52">
+    <div class="flex flex-col items-center text-center gap-8 md:gap-10">
+
+      <!-- 섹션 라벨 -->
+      <span
+        class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent-cyan)]"
+        data-i18n-key="sectionLabel"
+      >
+        {t.sectionLabel}
+      </span>
+
+      <!-- 초대형 헤드라인 -->
+      <h2 class="font-display leading-[0.92] tracking-tight text-white max-w-5xl xl:max-w-none">
+        <span
+          class="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[10rem] font-light"
+          data-i18n-key="headline"
+        >
+          {t.headline}
+        </span>
+        <span
+          class="block text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl 2xl:text-[10rem] font-normal mt-1 md:mt-2 cta-gradient-text"
+          data-i18n-key="headlineHighlight"
+        >
+          {t.headlineHighlight}
+        </span>
+      </h2>
+
+      <!-- 서브 텍스트 -->
+      <p
+        class="text-base md:text-xl xl:text-2xl text-white/65 leading-relaxed max-w-xl md:max-w-2xl"
+        data-i18n-key="subtext"
+      >
+        {t.subtext}
+      </p>
+
+      <!-- 응답 시간 뱃지 -->
+      <div class="flex items-center gap-2.5 -mt-2">
+        <span class="response-dot" aria-hidden="true"></span>
+        <span
+          class="text-sm font-mono text-white/55"
+          data-i18n-key="responseTime"
+        >
+          {t.responseTime}
+        </span>
+      </div>
+
+      <!-- ===== CTA 버튼 영역 ===== -->
+      <div class="flex flex-col sm:flex-row gap-4 md:gap-5 mt-6 md:mt-10 w-full max-w-lg md:max-w-2xl">
+
+        <!-- 카톡 버튼 (filled cyan) -->
+        <a
+          href={KAKAO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="magnetic-btn magnetic-btn-kakao group flex-1"
+          data-magnetic
+          aria-label="카카오톡 오픈채팅으로 문의하기 (새 탭 열림)"
+        >
+          <div class="magnetic-btn-inner flex items-center justify-center gap-3 py-4 md:py-5 px-6">
+            <!-- 카톡 말풍선 아이콘 -->
+            <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4C12.95 4 4 11.72 4 21.2c0 5.76 3.4 10.88 8.6 14.08-.28 1.04-1.8 6.76-2.08 7.72 0 0-.04.32.2.44.24.12.52-.04.52-.04 1.08-.16 9.04-6 10.72-7.2.96.12 1.96.2 3.04.2 11.05 0 20-7.72 20-17.2S35.05 4 24 4z" fill="currentColor"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-base md:text-lg font-bold leading-snug" data-i18n-key="kakaoLabel">
+                {t.kakaoLabel}
+              </div>
+              <div class="text-xs md:text-sm opacity-75 leading-snug" data-i18n-key="kakaoSubtext">
+                {t.kakaoSubtext}
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 이메일 버튼 (outline) -->
+        <a
+          href={`mailto:${EMAIL}`}
+          class="magnetic-btn magnetic-btn-email group flex-1"
+          data-magnetic
+          aria-label={`이메일로 문의하기: ${EMAIL}`}
+        >
+          <div class="magnetic-btn-inner flex items-center justify-center gap-3 py-4 md:py-5 px-6">
+            <!-- 이메일 아이콘 -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M2 8l10 7 10-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="text-left">
+              <div class="text-base md:text-lg font-bold leading-snug" data-i18n-key="emailLabel">
+                {t.emailLabel}
+              </div>
+              <div class="text-xs md:text-sm opacity-65 leading-snug font-mono">
+                {EMAIL}
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== 섹션 ===== */
+  .contact-cta-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ===== 배경 중앙 발광 ===== */
+  .cta-glow-main {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1100px;
+    height: 1100px;
+    background: radial-gradient(
+      circle,
+      rgba(0, 212, 255, 0.38) 0%,
+      rgba(0, 212, 255, 0.14) 32%,
+      rgba(0, 212, 255, 0) 65%
+    );
+    filter: blur(18px);
+    animation: cta-glow-pulse 7s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes cta-glow-pulse {
+    0%, 100% { opacity: 1;   transform: translate(-50%, -50%) scale(1);    }
+    50%       { opacity: 0.6; transform: translate(-50%, -50%) scale(1.18); }
+  }
+
+  /* ===== 그라디언트 텍스트 ===== */
+  .cta-gradient-text {
+    background: linear-gradient(135deg, #00D4FF 0%, #9D5CFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== 응답 시간 dot ===== */
+  .response-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #00E5A0;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 229, 160, 0.7), 0 0 16px rgba(0, 229, 160, 0.3);
+    animation: response-pulse 2.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes response-pulse {
+    0%, 100% { opacity: 1; transform: scale(1);    }
+    50%       { opacity: 0.35; transform: scale(0.85); }
+  }
+
+  /* ===== 자석 버튼 공통 ===== */
+  .magnetic-btn {
+    display: block;
+    position: relative;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: inherit;
+    /* transform 포함: mouseleave 시 부드럽게 원위치 */
+    transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease;
+    will-change: transform;
+  }
+
+  .magnetic-btn-inner {
+    transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+    border-radius: inherit;
+  }
+
+  /* ===== 카톡 버튼 (filled cyan) ===== */
+  .magnetic-btn-kakao {
+    background: linear-gradient(135deg, #00D4FF 0%, #0090BB 100%);
+    color: #0A0A0F;
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.35), 0 2px 8px rgba(0, 212, 255, 0.2);
+  }
+
+  .magnetic-btn-kakao:hover {
+    box-shadow: 0 12px 48px rgba(0, 212, 255, 0.55), 0 4px 16px rgba(0, 212, 255, 0.3);
+    background: linear-gradient(135deg, #18E0FF 0%, #00A8D8 100%);
+  }
+
+  .magnetic-btn-kakao:focus-visible {
+    outline: 2px solid #00D4FF;
+    outline-offset: 3px;
+  }
+
+  /* ===== 이메일 버튼 (outline) ===== */
+  .magnetic-btn-email {
+    color: rgb(255, 255, 255);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    box-shadow: none;
+  }
+
+  .magnetic-btn-email:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.08);
+  }
+
+  .magnetic-btn-email:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 3px;
+  }
+
+  /* ===== Reduced Motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .cta-glow-main,
+    .response-dot {
+      animation: none !important;
+    }
+    .magnetic-btn,
+    .magnetic-btn-inner {
+      transition: box-shadow 0.2s ease, background 0.2s ease !important;
+    }
+  }
+</style>
+
+<script>
+  // ===== 자석 버튼 인터랙션 =====
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice = window.matchMedia("(hover: none)").matches;
+
+  if (!prefersReducedMotion && !isTouchDevice) {
+    const magneticBtns = document.querySelectorAll<HTMLElement>("[data-magnetic]");
+
+    magneticBtns.forEach((btn) => {
+      const inner = btn.querySelector<HTMLElement>(".magnetic-btn-inner");
+
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = e.clientX - rect.left - rect.width / 2;
+        const cy = e.clientY - rect.top - rect.height / 2;
+
+        // 버튼 자체 이동 (강도 22%)
+        const btnStrength = 0.22;
+        btn.style.transform = `translate(${cx * btnStrength}px, ${cy * btnStrength}px)`;
+
+        // inner 미세 역방향 (깊이감)
+        if (inner) {
+          const innerStrength = 0.1;
+          inner.style.transform = `translate(${cx * innerStrength}px, ${cy * innerStrength}px)`;
+        }
+      });
+
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "translate(0, 0)";
+        if (inner) inner.style.transform = "translate(0, 0)";
+      });
+    });
+  }
+</script>

@@ -1,0 +1,551 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const allWorks = await getCollection("works");
+  return allWorks.map((work) => ({
+    params: { slug: work.id.replace(/\.mdx?$/, "") },
+    props: { work },
+  }));
+}
+
+interface Props {
+  work: CollectionEntry<"works">;
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+
+const WORK_METRICS: Record<string, { type: "metric" | "highlight"; value: string; label?: string }> = {
+  "tcg-commerce-platform":                    { type: "metric",    value: "43",               label: "zero-downtime migrations"           },
+  "emission-allowance-adjustment-excel-macro": { type: "metric",    value: "49만",             label: "cells auto-processed"               },
+  "openalex-asia-country-check":               { type: "metric",    value: "92,470",           label: "records verified"                   },
+  "integrated-erp-system":                    { type: "highlight", value: "All-in-One",        label: "purchase · sales · inventory · CRM" },
+  "company-ai-assistant-rag":                 { type: "highlight", value: "Document AI",       label: "in-house corpus search"             },
+  "nongshim-event-content-summary":           { type: "highlight", value: "Multi-source",      label: "instagram + homepage sync"          },
+  "construction-band-auto-upload":            { type: "highlight", value: "무인 자동화",          label: "scheduled auto-posting"             },
+  "stock-bridge-32-64bit":                    { type: "highlight", value: "32/64bit",          label: "real-time data bridge"              },
+  "naver-real-estate-telegram-alert":         { type: "highlight", value: "즉시 알림",           label: "real estate · Telegram"             },
+};
+
+const CATEGORY_ACCENT: Record<string, string> = {
+  "소프트웨어 개발": "#00D4FF",
+  "자동화":         "#00E5A0",
+  "웹사이트":       "#9D5CFF",
+  "VBA / 매크로":   "#FFB800",
+  "기타":           "#FF5C9D",
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  "소프트웨어 개발": "Software",
+  "자동화":         "Automation",
+  "웹사이트":       "Websites",
+  "VBA / 매크로":   "VBA & Macros",
+  "기타":           "Others",
+};
+
+const slug = work.id.replace(/\.mdx?$/, "");
+const accentColor = CATEGORY_ACCENT[work.data.category] ?? "#A0A0B8";
+const categoryLabel = CATEGORY_LABELS[work.data.category] ?? work.data.category;
+const meta = WORK_METRICS[slug];
+const hasThumbnail = Boolean(work.data.thumbnail);
+const hasGallery = Boolean(work.data.gallery && work.data.gallery.length > 0);
+const hasTestimonial = Boolean(work.data.testimonial);
+
+const allWorks = await getCollection("works");
+const relatedWorks = allWorks
+  .filter((w) => w.data.category === work.data.category && w.id !== work.id)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .slice(0, 3);
+
+const pageTitle = `${work.data.title} — YC Works`;
+const pageDescription = work.data.summary;
+
+let sectionNum = 0;
+const nextNum = () => String(++sectionNum).padStart(2, "0");
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} activeNav="works">
+
+  <!-- ==================== HERO (12-column grid) ==================== -->
+  <section class="work-hero relative w-full bg-[var(--color-base)] pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden">
+    <!-- Accent glow (upper right) -->
+    <div
+      class="absolute top-0 right-0 pointer-events-none opacity-25"
+      style={`width: 900px; height: 900px; background: radial-gradient(circle, ${accentColor}28 0%, transparent 62%); transform: translate(35%, -35%);`}
+      aria-hidden="true"
+    ></div>
+    <!-- Grid pattern -->
+    <div
+      class="absolute inset-0 opacity-[0.028] pointer-events-none"
+      style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 72px 72px;"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+
+      <!-- Back link -->
+      <a
+        href="/#works-gallery"
+        class="inline-flex items-center gap-2 text-sm font-mono text-white/55 hover:text-white/90 transition-colors mb-16 md:mb-20"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Works
+      </a>
+
+      <!-- 12-column grid: 좌 7칸 텍스트 + 우 5칸 이미지 -->
+      <div class="grid grid-cols-12 gap-6 md:gap-10 items-center">
+
+        <!-- 좌측: Category label + Title + Summary -->
+        <div class="col-span-12 lg:col-span-7 order-2 lg:order-1">
+          <span
+            class="inline-block text-xs font-mono uppercase tracking-[0.22em] mb-7 md:mb-9"
+            style={`color: ${accentColor};`}
+          >
+            Case Study &middot; {categoryLabel}
+          </span>
+
+          <h1 class="font-display font-bold text-white leading-[1.04] tracking-tight text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
+            {work.data.title}
+          </h1>
+
+          <p class="mt-8 md:mt-10 text-lg md:text-xl text-white/68 leading-relaxed max-w-xl lg:max-w-2xl">
+            {work.data.summary}
+          </p>
+        </div>
+
+        <!-- 우측: Thumbnail or Category placeholder -->
+        <div class="col-span-12 lg:col-span-5 order-1 lg:order-2">
+          {hasThumbnail ? (
+            <div class="rounded-2xl overflow-hidden border border-white/[0.07] aspect-[4/3] bg-[#12121A]" style={`box-shadow: 0 0 80px ${accentColor}18;`}>
+              <img
+                src={work.data.thumbnail}
+                alt={work.data.title}
+                class="w-full h-full object-cover"
+                loading="eager"
+              />
+            </div>
+          ) : (
+            <div
+              class="rounded-2xl border border-white/[0.06] aspect-[4/3] flex items-center justify-center relative overflow-hidden"
+              style={`background: linear-gradient(135deg, #12121A 0%, ${accentColor}12 100%);`}
+            >
+              <div
+                class="absolute inset-0 opacity-[0.04]"
+                style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 3px 3px;"
+                aria-hidden="true"
+              ></div>
+              <span
+                class="relative font-display font-bold opacity-35 text-5xl md:text-6xl xl:text-7xl"
+                style={`color: ${accentColor};`}
+              >
+                {categoryLabel}
+              </span>
+            </div>
+          )}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== META BAR ==================== -->
+  <div class="w-full bg-[var(--color-surface)] border-y border-white/[0.055]">
+    <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20 py-5 md:py-6">
+      <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm font-mono">
+        {work.data.client && (
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">Client</span>
+            <span class="text-white/85">{work.data.client}</span>
+          </div>
+        )}
+        {work.data.year && (
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">Year</span>
+            <span class="text-white/85">{work.data.year}</span>
+          </div>
+        )}
+        {work.data.duration && (
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">Duration</span>
+            <span class="text-white/85">{work.data.duration}</span>
+          </div>
+        )}
+        {work.data.role && (
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">Role</span>
+            <span class="text-white/85">{work.data.role}</span>
+          </div>
+        )}
+        <div class="flex items-center gap-2.5">
+          <span class="text-white/38 uppercase tracking-wider text-[11px]">Category</span>
+          <span style={`color: ${accentColor};`}>{categoryLabel}</span>
+        </div>
+        {work.data.featured && (
+          <div class="ml-auto hidden sm:flex items-center">
+            <span
+              class="px-3 py-1 text-[10px] font-bold rounded uppercase tracking-widest"
+              style={`background: ${accentColor}; color: #0A0A0F;`}
+            >
+              Featured
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== THE CHALLENGE ==================== -->
+  {work.data.challenge && (
+    <section class="w-full bg-[var(--color-base)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
+
+          <div class="col-span-12 md:col-span-4">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+              {nextNum()} &mdash; Challenge
+            </span>
+          </div>
+
+          <div class="col-span-12 md:col-span-8">
+            <p class="text-lg md:text-xl xl:text-2xl text-white/82 leading-relaxed">
+              {work.data.challenge}
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== THE APPROACH ==================== -->
+  {work.data.approach && (
+    <section class="w-full bg-[var(--color-surface)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
+
+          <div class="col-span-12 md:col-span-4">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+              {nextNum()} &mdash; Approach
+            </span>
+          </div>
+
+          <div class="col-span-12 md:col-span-8">
+            <p class="text-lg md:text-xl xl:text-2xl text-white/82 leading-relaxed">
+              {work.data.approach}
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== THE IMPACT ==================== -->
+  {(work.data.impact || meta) && (
+    <section class="w-full bg-[var(--color-base)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
+
+          <div class="col-span-12 md:col-span-4">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+              {nextNum()} &mdash; Impact
+            </span>
+          </div>
+
+          <div class="col-span-12 md:col-span-8">
+            {work.data.impact && (
+              <p class="text-lg md:text-xl xl:text-2xl text-white/82 leading-relaxed">
+                {work.data.impact}
+              </p>
+            )}
+
+            {meta && (
+              <div class={`${work.data.impact ? "mt-14 pt-14 border-t border-white/[0.07]" : ""}`}>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-white/38 block mb-5">
+                  Key {meta.type === "metric" ? "Metric" : "Highlight"}
+                </span>
+                <div class="flex flex-col sm:flex-row items-baseline gap-3 sm:gap-7">
+                  <span
+                    class="font-display font-black leading-[0.88] tracking-tighter text-7xl md:text-8xl lg:text-9xl xl:text-[10rem]"
+                    style={`color: ${accentColor};`}
+                  >
+                    {meta.value}
+                  </span>
+                  {meta.label && (
+                    <span
+                      class="text-base md:text-lg font-mono uppercase tracking-wider max-w-xs leading-snug"
+                      style="color: rgba(255, 255, 255, 0.7) !important;"
+                    >
+                      {meta.label}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== TECH STACK ==================== -->
+  {work.data.stack && work.data.stack.length > 0 && (
+    <section class="w-full bg-[var(--color-surface)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
+
+          <div class="col-span-12 md:col-span-4 mb-6 md:mb-0">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+              {nextNum()} &mdash; Tech Stack
+            </span>
+          </div>
+
+          <div class="col-span-12 md:col-span-8">
+            <div class="flex flex-wrap gap-3">
+              {work.data.stack.map((tech) => (
+                <span class="stack-tag" style={`border-color: ${accentColor}45; color: ${accentColor};`}>
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== GALLERY ==================== -->
+  {hasGallery && (
+    <section class="w-full bg-[var(--color-base)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="mb-12 md:mb-16">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+            {nextNum()} &mdash; Preview
+          </span>
+        </div>
+        <div class="space-y-5 md:space-y-7">
+          {work.data.gallery!.map((imgSrc, idx) => (
+            <div class="rounded-2xl overflow-hidden border border-white/[0.07]">
+              <img src={imgSrc} alt={`${work.data.title} screenshot ${idx + 1}`} class="w-full h-auto" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== TESTIMONIAL ==================== -->
+  {hasTestimonial && (
+    <section class="w-full bg-[var(--color-surface)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-4xl px-6 md:px-10 text-center">
+        <span class="font-display leading-none block text-8xl md:text-9xl" style={`color: ${accentColor}38;`} aria-hidden="true">"</span>
+        <blockquote class="mt-2 text-2xl md:text-3xl xl:text-4xl font-display font-light text-white leading-relaxed">
+          {work.data.testimonial!.quote}
+        </blockquote>
+        <cite class="mt-8 block text-sm font-mono uppercase tracking-widest text-white/48 not-italic">
+          &mdash; {work.data.testimonial!.author}
+        </cite>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== MD BODY ==================== -->
+  {work.body && work.body.trim().length > 20 && (
+    <section class="w-full bg-[var(--color-base)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+        <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
+          <div class="col-span-12 md:col-span-4">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
+              {nextNum()} &mdash; Notes
+            </span>
+          </div>
+          <div class="col-span-12 md:col-span-8">
+            <div class="work-prose">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== RELATED WORKS ==================== -->
+  {relatedWorks.length > 0 && (
+    <section class="w-full bg-[var(--color-surface)] py-24 md:py-32 border-b border-white/[0.055]">
+      <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+
+        <div class="flex items-end justify-between mb-12 md:mb-16">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-white/38">Related</span>
+            <h2 class="mt-3 text-2xl md:text-3xl xl:text-4xl font-display font-light text-white leading-tight">
+              More in <span style={`color: ${accentColor};`}>{categoryLabel}</span>
+            </h2>
+          </div>
+          <a href="/#works-gallery" class="hidden md:inline-flex items-center gap-1.5 text-sm font-mono text-white/50 hover:text-white/85 transition-colors">
+            View all
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+          {relatedWorks.map((related) => {
+            const relatedSlug = related.id.replace(/\.mdx?$/, "");
+            const relatedAccent = CATEGORY_ACCENT[related.data.category] ?? "#A0A0B8";
+            return (
+              <a
+                href={`/works/${relatedSlug}`}
+                class="related-card group relative block p-7 md:p-8 rounded-xl bg-[#12121A] hover:bg-[#1A1A26] border border-white/[0.055] hover:border-white/[0.1] transition-all duration-300"
+              >
+                <div class="related-accent-bar" style={`background: ${relatedAccent};`} aria-hidden="true"></div>
+                <span class="text-[11px] font-mono uppercase tracking-[0.18em]" style={`color: ${relatedAccent};`}>
+                  {CATEGORY_LABELS[related.data.category] ?? related.data.category}
+                </span>
+                <h3 class="mt-4 text-lg md:text-xl font-display font-bold text-white leading-tight tracking-tight">
+                  {related.data.title}
+                </h3>
+                <div class="mt-7 flex items-center gap-1.5 text-xs font-mono text-white/42 group-hover:text-white/75 transition-colors">
+                  Read case study
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H8M17 7V16"/>
+                  </svg>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+  )}
+
+  <!-- ==================== CONTACT CTA ==================== -->
+  <section class="w-full bg-[var(--color-base)] py-24 md:py-36">
+    <div class="mx-auto max-w-3xl px-6 md:px-10 text-center">
+      <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-light text-white leading-tight">
+        Interested in <span style={`color: ${accentColor};`}>similar work</span>?
+      </h2>
+      <p class="mt-5 text-base md:text-lg text-white/52 font-mono">
+        Get in touch — or explore more projects.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href="/#contact-cta"
+          class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-bold text-[#0A0A0F] text-sm md:text-base transition-all hover:scale-[1.03] hover:brightness-110"
+          style={`background: ${accentColor};`}
+        >
+          Contact Me
+        </a>
+        <a
+          href="/#works-gallery"
+          class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-bold text-white text-sm md:text-base border border-white/18 hover:border-white/38 hover:bg-white/[0.04] transition-all"
+          style="color: #FFFFFF !important;"
+        >
+          View All Works
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ========== Stack tag ========== */
+  .stack-tag {
+    display: inline-block;
+    padding: 0.625rem 1.125rem;
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid;
+    border-radius: 0.5rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .stack-tag:hover {
+    background: rgba(255, 255, 255, 0.055);
+    transform: translateY(-1px);
+  }
+
+  /* ========== Related card accent bar ========== */
+  .related-card {
+    overflow: hidden;
+  }
+  .related-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    opacity: 0.65;
+    transition: opacity 0.35s ease;
+  }
+  .related-card:hover .related-accent-bar {
+    opacity: 1;
+  }
+
+  /* ========== MD prose ========== */
+  .work-prose {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.0625rem;
+    line-height: 1.78;
+  }
+  .work-prose:empty {
+    display: none;
+  }
+  .work-prose :global(h1),
+  .work-prose :global(h2),
+  .work-prose :global(h3),
+  .work-prose :global(h4) {
+    color: #fff;
+    font-family: "Space Grotesk Variable", sans-serif;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.22;
+  }
+  .work-prose :global(h2) { font-size: 1.75rem; }
+  .work-prose :global(h3) { font-size: 1.35rem; }
+  .work-prose :global(p)  { margin-bottom: 1.25rem; }
+  .work-prose :global(ul),
+  .work-prose :global(ol) { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+  .work-prose :global(li) { margin-bottom: 0.375rem; }
+  .work-prose :global(a)  { color: var(--color-accent-cyan); text-underline-offset: 3px; }
+  .work-prose :global(code) {
+    color: var(--color-accent-cyan);
+    background: rgba(0, 212, 255, 0.1);
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+    font-family: "Geist Mono Variable", monospace;
+  }
+  .work-prose :global(pre) {
+    background: #12121A;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+  .work-prose :global(pre code) { background: transparent; padding: 0; }
+  .work-prose :global(blockquote) {
+    border-left: 3px solid var(--color-accent-cyan);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+  }
+
+  /* ========== Reduced motion ========== */
+  @media (prefers-reduced-motion: reduce) {
+    .stack-tag { transition: none; }
+    .related-accent-bar { transition: none; }
+  }
+</style>

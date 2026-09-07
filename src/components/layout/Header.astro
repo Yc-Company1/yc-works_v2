@@ -1,0 +1,98 @@
+---
+import MobileMenu from "./MobileMenu";
+
+interface Props {
+  activeNav?: "home" | "works" | "platforms" | "contact";
+}
+const { activeNav } = Astro.props;
+
+const navItems = [
+  { key: "home", label: "Home", href: "/" },
+  { key: "works", label: "Works", href: "/#works-gallery" },
+  { key: "platforms", label: "Platforms", href: "/#platforms-showcase" },
+  { key: "contact", label: "Contact", href: "/#contact-cta" },
+];
+---
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  data-scrolled="false"
+>
+  <div class="mx-auto max-w-7xl px-6 md:px-10 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="font-mono text-lg tracking-tight text-[var(--color-text-primary)] hover:text-[var(--color-accent-cyan)] transition-colors"
+      aria-label="YC Works 홈으로"
+    >
+      YC Works
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="주요 내비게이션">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "text-sm font-medium transition-colors relative",
+            activeNav === item.key
+              ? "text-[var(--color-accent-cyan)]"
+              : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+          ]}
+          aria-current={activeNav === item.key ? "page" : undefined}
+        >
+          {item.label}
+          {activeNav === item.key && (
+            <span
+              class="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--color-accent-cyan)] rounded-full"
+              aria-hidden="true"
+            />
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Mobile Hamburger (React 아일랜드) -->
+    <div class="md:hidden">
+      <MobileMenu navItems={navItems} activeNav={activeNav} client:load />
+    </div>
+  </div>
+</header>
+
+<!-- 헤더 높이만큼 spacer -->
+<div class="h-16" aria-hidden="true"></div>
+
+<script>
+  const header = document.getElementById("site-header");
+  if (header) {
+    let ticking = false;
+    const updateHeader = () => {
+      const scrolled = window.scrollY > 20;
+      if (scrolled) {
+        header.setAttribute("data-scrolled", "true");
+        header.classList.add(
+          "bg-[color-mix(in_srgb,var(--color-base)_80%,transparent)]",
+          "backdrop-blur-xl",
+          "border-b",
+          "border-[var(--color-border)]"
+        );
+      } else {
+        header.setAttribute("data-scrolled", "false");
+        header.classList.remove(
+          "bg-[color-mix(in_srgb,var(--color-base)_80%,transparent)]",
+          "backdrop-blur-xl",
+          "border-b",
+          "border-[var(--color-border)]"
+        );
+      }
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }, { passive: true });
+    updateHeader();
+  }
+</script>

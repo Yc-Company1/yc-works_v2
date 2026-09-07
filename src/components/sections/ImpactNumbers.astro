@@ -1,0 +1,335 @@
+---
+// ImpactNumbers - 실적 숫자 4개 카운트업 + Editorial 비대칭 배치
+// 완전 재작성 (STEP 4.2)
+// - 슬롯머신 방식 폐기 → 하나의 텍스트 노드 카운트업 (레이아웃 안정성)
+// - 완전 영문화 (Space Grotesk 톤 유지)
+// - 배경 워터마크 완전 삭제
+// - 서브 텍스트 크기 확대
+// - 43 히어로 그라디언트: 카운트업 완료 후 클래스 전환
+---
+
+<section
+  id="impact-numbers"
+  class="relative w-full min-h-screen bg-[var(--color-base)] overflow-hidden"
+  aria-label="Impact numbers"
+>
+  <!-- 배경 그리드 (은은) -->
+  <div
+    class="absolute inset-0 opacity-[0.03] pointer-events-none"
+    style="background-image: linear-gradient(var(--color-text-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-text-primary) 1px, transparent 1px); background-size: 80px 80px;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-16 py-24 md:py-32">
+    <!-- 섹션 헤더 -->
+    <div class="mb-16 md:mb-20">
+      <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent-cyan)]">
+        [ 002 ] in numbers
+      </span>
+      <h2 class="mt-4 text-3xl md:text-4xl lg:text-5xl font-display font-light text-[var(--color-text-secondary)] max-w-xl leading-tight">
+        Not words.
+        <span class="text-[var(--color-text-primary)] font-normal">Numbers.</span>
+      </h2>
+    </div>
+
+    <!-- 4개 카드 비대칭 배치 -->
+    <div class="relative grid grid-cols-12 gap-y-16 md:gap-y-20 lg:gap-y-24">
+
+      <!-- ① 15 projects (좌상단) -->
+      <div
+        class="impact-card col-span-12 md:col-span-6 lg:col-span-5"
+        data-impact-index="0"
+      >
+        <div class="flex items-baseline gap-3 md:gap-4">
+          <span
+            class="impact-number text-[100px] md:text-[140px] lg:text-[160px] font-display font-bold leading-none tracking-tighter text-[var(--color-text-primary)] whitespace-nowrap"
+            style="font-variant-numeric: tabular-nums;"
+            data-target="15"
+            data-type="int"
+          >0</span>
+          <span class="text-3xl md:text-5xl lg:text-6xl font-display font-light text-[var(--color-text-muted)] leading-none">
+            projects
+          </span>
+        </div>
+        <div class="impact-meta opacity-0 mt-6 pl-1 space-y-3 max-w-md">
+          <p class="text-xl md:text-2xl text-[var(--color-text-primary)] font-medium leading-relaxed">
+            Client projects delivered
+          </p>
+          <p class="text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            Automation · Web · ERP · Data pipelines
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="badge">Works Collection</span>
+            <span class="badge">2024–2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 여백 -->
+      <div class="hidden md:block md:col-span-6 lg:col-span-7"></div>
+
+      <!-- ② 43 migrations (중앙 우측, HERO) -->
+      <div
+        class="impact-card col-span-12 md:col-start-4 md:col-span-9 lg:col-start-5 lg:col-span-8"
+        data-impact-index="1"
+      >
+        <div class="flex items-baseline gap-4 md:gap-6 flex-wrap">
+          <span
+            class="impact-number impact-hero text-[140px] md:text-[240px] lg:text-[300px] font-display font-bold leading-none tracking-tighter text-[var(--color-accent-cyan)] whitespace-nowrap"
+            style="font-variant-numeric: tabular-nums;"
+            data-target="43"
+            data-type="int"
+            data-hero="true"
+          >0</span>
+          <span class="text-3xl md:text-6xl lg:text-7xl font-display font-light text-[var(--color-text-muted)] leading-none">
+            migrations
+          </span>
+        </div>
+        <div class="impact-meta opacity-0 mt-6 md:mt-8 pl-1 space-y-3 max-w-lg">
+          <p class="text-xl md:text-2xl text-[var(--color-text-primary)] font-medium leading-relaxed">
+            Zero-downtime database migrations
+          </p>
+          <p class="text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            0s outage · 0 rollbacks · running in production
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="badge badge-accent">TCG Commerce</span>
+            <span class="badge">Supabase · PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 285 tests (좌하단) -->
+      <div
+        class="impact-card col-span-12 md:col-span-6 lg:col-span-6 lg:col-start-2"
+        data-impact-index="2"
+      >
+        <div class="flex items-baseline gap-3 md:gap-4">
+          <span
+            class="impact-number text-[100px] md:text-[130px] lg:text-[150px] font-display font-bold leading-none tracking-tighter text-[var(--color-text-primary)] whitespace-nowrap"
+            style="font-variant-numeric: tabular-nums;"
+            data-target="285"
+            data-type="int"
+          >0</span>
+          <span class="text-3xl md:text-5xl lg:text-6xl font-display font-light text-[var(--color-text-muted)] leading-none">
+            tests
+          </span>
+        </div>
+        <div class="impact-meta opacity-0 mt-6 pl-1 space-y-3 max-w-md">
+          <p class="text-xl md:text-2xl text-[var(--color-text-primary)] font-medium leading-relaxed">
+            Regression tests auto-passed
+          </p>
+          <p class="text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            Runs on every build, blocks on failure
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="badge">Construction Recruiting EXE</span>
+            <span class="badge">Python · PyInstaller</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ④ 5.0 rating (우하단) -->
+      <div
+        class="impact-card col-span-12 md:col-span-6 md:col-start-7 lg:col-span-4 lg:col-start-9"
+        data-impact-index="3"
+      >
+        <div class="flex items-baseline gap-3 md:gap-4 flex-wrap">
+          <span
+            class="impact-number text-[100px] md:text-[130px] lg:text-[150px] font-display font-bold leading-none tracking-tighter text-[var(--color-text-primary)] whitespace-nowrap"
+            style="font-variant-numeric: tabular-nums;"
+            data-target="5.0"
+            data-type="decimal"
+          >0.0</span>
+          <span class="text-3xl md:text-5xl lg:text-6xl font-display font-light text-[var(--color-text-muted)] leading-none">
+            rating
+          </span>
+        </div>
+        <!-- 별 5개 (숫자 완료 후 등장) -->
+        <div id="rating-stars" class="flex items-center gap-1.5 mt-3 md:mt-4">
+          <svg class="star opacity-0 w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
+            <path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+          </svg>
+          <svg class="star opacity-0 w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
+            <path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+          </svg>
+          <svg class="star opacity-0 w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
+            <path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+          </svg>
+          <svg class="star opacity-0 w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
+            <path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+          </svg>
+          <svg class="star opacity-0 w-6 h-6 md:w-7 md:h-7" viewBox="0 0 24 24" fill="#00D4FF" aria-hidden="true">
+            <path d="M12 2 L15.09 8.26 L22 9.27 L17 14.14 L18.18 21.02 L12 17.77 L5.82 21.02 L7 14.14 L2 9.27 L8.91 8.26 Z"/>
+          </svg>
+        </div>
+        <div class="impact-meta opacity-0 mt-4 pl-1 space-y-3 max-w-md">
+          <p class="text-xl md:text-2xl text-[var(--color-text-primary)] font-medium leading-relaxed">
+            Soomgo average rating
+          </p>
+          <p class="text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed">
+            5-star maintained across all categories
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="badge">13 verified reviews</span>
+            <span class="badge">Soomgo</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 공통 배지 */
+  .badge {
+    display: inline-block;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.01em;
+  }
+  .badge.badge-accent {
+    border-color: var(--color-accent-cyan);
+    color: var(--color-accent-cyan);
+  }
+
+  /* 43 히어로: 카운트업 완료 후 그라디언트 적용 */
+  .impact-hero.is-gradient {
+    background: linear-gradient(135deg, #00D4FF 0%, #9D5CFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Firefox / bg-clip-text 미지원 브라우저 fallback */
+  @supports not (-webkit-background-clip: text) {
+    .impact-hero.is-gradient {
+      background: none;
+      color: var(--color-accent-cyan);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const section = document.getElementById("impact-numbers");
+  if (!section) {
+    console.error("[ImpactNumbers] Section missing");
+  } else {
+    const cards = section.querySelectorAll<HTMLElement>(".impact-card");
+
+    /**
+     * 하나의 숫자 요소를 0에서 target까지 카운트업.
+     * power3.out easing으로 급감속 → 슬롯머신 감각 표현.
+     */
+    function rollNumber(
+      el: HTMLElement,
+      target: number,
+      duration: number,
+      delay: number,
+      isDecimal: boolean
+    ) {
+      const obj = { current: 0 };
+      gsap.to(obj, {
+        current: target,
+        duration,
+        delay,
+        ease: "power3.out",
+        onUpdate() {
+          el.textContent = isDecimal
+            ? obj.current.toFixed(1)
+            : Math.floor(obj.current).toString();
+        },
+        onComplete() {
+          el.textContent = isDecimal ? target.toFixed(1) : target.toString();
+        },
+      });
+    }
+
+    function animateCard(card: HTMLElement) {
+      const numberEl = card.querySelector<HTMLElement>(".impact-number");
+      const metaEl = card.querySelector<HTMLElement>(".impact-meta");
+      if (!numberEl) return;
+
+      const target = parseFloat(numberEl.dataset.target || "0");
+      const isDecimal = numberEl.dataset.type === "decimal";
+      const isHero = numberEl.dataset.hero === "true";
+      const duration = 1.8;
+
+      rollNumber(numberEl, target, duration, 0, isDecimal);
+
+      // 히어로 카드 (43): 카운트업 완료 후 그라디언트 클래스 추가
+      if (isHero) {
+        gsap.delayedCall(duration + 0.1, () => {
+          numberEl.classList.add("is-gradient");
+        });
+      }
+
+      // 라벨/설명/배지: 숫자 완성 75% 시점에 fade in
+      if (metaEl) {
+        gsap.to(metaEl, {
+          opacity: 1,
+          duration: 0.7,
+          delay: duration * 0.75,
+          ease: "power2.out",
+        });
+      }
+
+      // 별 5개 (rating 카드만)
+      const stars = card.querySelectorAll<HTMLElement>("#rating-stars .star");
+      if (stars.length > 0) {
+        gsap.to(stars, {
+          opacity: 1,
+          scale: 1,
+          duration: 0.35,
+          delay: duration + 0.1,
+          ease: "back.out(1.7)",
+          stagger: 0.08,
+        });
+      }
+    }
+
+    if (prefersReducedMotion) {
+      cards.forEach((card) => {
+        const numberEl = card.querySelector<HTMLElement>(".impact-number");
+        const metaEl = card.querySelector<HTMLElement>(".impact-meta");
+        if (!numberEl) return;
+
+        const target = parseFloat(numberEl.dataset.target || "0");
+        const isDecimal = numberEl.dataset.type === "decimal";
+        const isHero = numberEl.dataset.hero === "true";
+
+        numberEl.textContent = isDecimal ? target.toFixed(1) : target.toString();
+        if (isHero) numberEl.classList.add("is-gradient");
+        if (metaEl) gsap.set(metaEl, { opacity: 1 });
+
+        const stars = card.querySelectorAll<HTMLElement>("#rating-stars .star");
+        if (stars.length > 0) gsap.set(stars, { opacity: 1 });
+      });
+    } else {
+      cards.forEach((card, idx) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 80%",
+          once: true,
+          onEnter: () => {
+            gsap.delayedCall(idx * 0.2, () => animateCard(card));
+          },
+        });
+      });
+    }
+  }
+</script>

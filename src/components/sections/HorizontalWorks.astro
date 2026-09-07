@@ -1,0 +1,422 @@
+---
+// HorizontalWorks - Featured 5개 프로젝트 가로 스크롤 pin 섹션
+// 데스크톱: ScrollTrigger pin + x translate (전체 트랙 이동)
+// 모바일: pin 없이 세로 스택 (네이티브 스크롤)
+// 각 카드 5가지 다른 레이아웃 (A~E) - 이미지 없이 그라디언트 배경 사용
+
+import { getCollection } from "astro:content";
+
+const allWorks = await getCollection("works");
+const featuredWorks = allWorks
+  .filter((w) => w.data.featured)
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+  .slice(0, 5);
+
+const LAYOUT_VARIANTS = ["A", "B", "C", "D", "E"] as const;
+
+const CARD_GRADIENTS = [
+  "linear-gradient(135deg, #0A2A3A 0%, #003D5C 60%, #001F30 100%)",
+  "linear-gradient(135deg, #2A0A3A 0%, #4A0080 60%, #1F0030 100%)",
+  "linear-gradient(135deg, #0A1F3A 0%, #003060 40%, #400070 100%)",
+  "linear-gradient(135deg, #002A3A 0%, #004060 50%, #001A2A 100%)",
+  "linear-gradient(135deg, #3A0A4A 0%, #6D1580 60%, #8A2A5A 100%)",
+];
+
+const CARD_METRICS = [
+  { value: "43",         label: "zero-downtime migrations"           },  // TCG 커머스
+  { value: "ALL-IN-ONE", label: "purchase · sales · inventory · CRM" },  // 통합 ERP
+  { value: "2 sources",  label: "instagram + homepage unified"       },  // 농심 EVENT
+  { value: "RAG",        label: "document AI · in-house corpus"      },  // RAG AI
+  { value: "49만",       label: "cells auto-processed · VBA"         },  // 배출허용량
+];
+
+const CARD_WATERMARKS = ["", "", "NONGSHIM", "DOCUMENT AI", ""];
+---
+
+<section
+  id="horizontal-works"
+  class="relative w-full bg-[var(--color-base)]"
+  aria-label="Featured works"
+>
+  <!-- 배경 그리드 -->
+  <div
+    class="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
+    style="background-image: linear-gradient(var(--color-text-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-text-primary) 1px, transparent 1px); background-size: 80px 80px;"
+    aria-hidden="true"
+  ></div>
+
+  <!-- 섹션 헤더 (pin 전에 지나가는 영역) -->
+  <div class="relative z-10 mx-auto max-w-7xl px-6 md:px-10 lg:px-16 pt-24 md:pt-32 pb-16">
+    <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent-cyan)]">
+      [ 003 ] featured works
+    </span>
+    <h2 class="mt-4 text-3xl md:text-4xl lg:text-5xl font-display font-light text-[var(--color-text-secondary)] max-w-2xl leading-tight">
+      Five projects.
+      <span class="text-[var(--color-text-primary)] font-normal">Five stories.</span>
+    </h2>
+  </div>
+
+  <!-- ===== 데스크톱: 가로 스크롤 pin 트랙 (lg 이상) ===== -->
+  <div
+    id="horizontal-pin-container"
+    class="hidden lg:block relative w-full h-screen overflow-hidden"
+  >
+    <div
+      id="horizontal-track"
+      class="flex items-center h-full gap-10 pl-[8vw]"
+      style="will-change: transform;"
+    >
+      {featuredWorks.map((work, idx) => {
+        const variant = LAYOUT_VARIANTS[idx];
+        const gradient = CARD_GRADIENTS[idx];
+        const metric = CARD_METRICS[idx];
+        const watermark = CARD_WATERMARKS[idx];
+        const indexLabel = String(idx + 1).padStart(2, "0");
+
+        return (
+          <article
+            class="horizontal-card flex-shrink-0 w-[60vw] max-w-[900px] h-[80vh] rounded-2xl overflow-hidden relative"
+            style={`background: ${gradient};`}
+            data-variant={variant}
+            aria-label={work.data.title}
+          >
+            {/* thumbnail 배경 이미지 (있을 때만) */}
+            {work.data.thumbnail && (
+              <>
+                <img
+                  src={work.data.thumbnail}
+                  alt=""
+                  class="absolute inset-0 w-full h-full object-cover opacity-20 z-0"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+                <div class="absolute inset-0 bg-black/40 z-0" aria-hidden="true"></div>
+              </>
+            )}
+
+            <!-- 노이즈 텍스처 -->
+            <div
+              class="absolute inset-0 opacity-[0.04] pointer-events-none"
+              style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 4px 4px;"
+              aria-hidden="true"
+            ></div>
+
+            {/* ===== Layout A: Split — 좌 텍스트 / 우 큰 지표 ===== */}
+            {variant === "A" && (
+              <div class="relative z-10 h-full grid grid-cols-2 gap-8 p-12 xl:p-16">
+                <div class="flex flex-col justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="text-[80px] xl:text-[100px] font-display font-black text-white/15 leading-none">{indexLabel}</span>
+                    <span class="hw-badge hw-badge-cyan">{work.data.category}</span>
+                  </div>
+                  <div class="space-y-5">
+                    <h3 class="text-4xl xl:text-5xl font-display font-bold text-white leading-tight tracking-tight">
+                      {work.data.title}
+                    </h3>
+                    <p class="text-base xl:text-lg text-white/70 leading-relaxed">
+                      {work.data.summary}
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      {work.data.stack.slice(0, 4).map((tech) => (
+                        <span class="hw-stack-tag">{tech}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col justify-center items-end text-right">
+                  <span class="text-[120px] xl:text-[160px] font-display font-black text-white leading-none tracking-tighter">
+                    {metric.value}
+                  </span>
+                  <span class="mt-3 text-xs font-mono uppercase tracking-widest text-white/55 max-w-[220px]">
+                    {metric.label}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* ===== Layout B: Central massive title ===== */}
+            {variant === "B" && (
+              <div class="relative z-10 h-full flex flex-col justify-between p-12 xl:p-16">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl font-mono text-white/40">{indexLabel}</span>
+                    <span class="hw-badge hw-badge-cyan">{work.data.category}</span>
+                  </div>
+                  <span class="text-sm font-mono uppercase tracking-widest text-white/40">
+                    {metric.value}
+                  </span>
+                </div>
+                <div class="text-center px-4">
+                  <h3 class="text-5xl xl:text-7xl font-display font-black text-white leading-[0.9] tracking-tighter">
+                    {work.data.title}
+                  </h3>
+                </div>
+                <div class="space-y-4">
+                  <p class="text-base xl:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto text-center">
+                    {work.data.summary}
+                  </p>
+                  <div class="flex flex-wrap gap-2 justify-center pt-1">
+                    {work.data.stack.slice(0, 5).map((tech) => (
+                      <span class="hw-stack-tag">{tech}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ===== Layout C: Left huge index number ===== */}
+            {variant === "C" && (
+              <div class="relative z-10 h-full flex gap-6 p-12 xl:p-16">
+                <div class="flex flex-col justify-center items-start shrink-0">
+                  <span
+                    class="font-display font-black text-white/12 leading-none tracking-tighter select-none"
+                    style="font-size: clamp(160px, 18vw, 260px);"
+                    aria-hidden="true"
+                  >
+                    {indexLabel}
+                  </span>
+                  <span class="hw-badge hw-badge-cyan mt-3">{work.data.category}</span>
+                </div>
+                <div class="flex flex-col justify-center space-y-5">
+                  <h3 class="text-4xl xl:text-5xl font-display font-bold text-white leading-tight tracking-tight">
+                    {work.data.title}
+                  </h3>
+                  <p class="text-base xl:text-lg text-white/70 leading-relaxed">
+                    {work.data.summary}
+                  </p>
+                  <div class="flex items-baseline gap-3">
+                    <span class="text-3xl xl:text-4xl font-display font-bold text-white">{metric.value}</span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-white/55">
+                      {metric.label}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    {work.data.stack.slice(0, 5).map((tech) => (
+                      <span class="hw-stack-tag">{tech}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ===== Layout D: Overlay watermark ===== */}
+            {variant === "D" && (
+              <div class="relative z-10 h-full p-12 xl:p-16">
+                {watermark && (
+                  <span
+                    class="absolute inset-0 flex items-center justify-center font-display font-black text-white/[0.05] leading-none tracking-tighter pointer-events-none select-none overflow-hidden"
+                    style="font-size: clamp(80px, 20vw, 260px);"
+                    aria-hidden="true"
+                  >
+                    {watermark}
+                  </span>
+                )}
+                <div class="relative h-full flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <span class="text-2xl font-mono text-white/50">{indexLabel}</span>
+                      <span class="hw-badge hw-badge-cyan">{work.data.category}</span>
+                    </div>
+                    <span class="hw-badge hw-badge-outline">{work.data.client}</span>
+                  </div>
+                  <div class="max-w-2xl space-y-5">
+                    <h3 class="text-5xl xl:text-6xl font-display font-bold text-white leading-tight tracking-tight">
+                      {work.data.title}
+                    </h3>
+                    <p class="text-base xl:text-lg text-white/80 leading-relaxed">
+                      {work.data.summary}
+                    </p>
+                  </div>
+                  <div class="flex items-end justify-between gap-6">
+                    <div class="flex flex-wrap gap-2">
+                      {work.data.stack.slice(0, 5).map((tech) => (
+                        <span class="hw-stack-tag">{tech}</span>
+                      ))}
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-2xl xl:text-3xl font-display font-bold text-white">{metric.value}</div>
+                      <div class="text-xs font-mono uppercase tracking-widest text-white/55 mt-1">
+                        {metric.label}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ===== Layout E: Reverse split — 좌 지표 / 우 텍스트 ===== */}
+            {variant === "E" && (
+              <div class="relative z-10 h-full grid grid-cols-2 gap-8 p-12 xl:p-16">
+                <div class="flex flex-col justify-center items-start">
+                  <span class="text-[110px] xl:text-[150px] font-display font-black text-white leading-none tracking-tighter">
+                    {metric.value}
+                  </span>
+                  <span class="mt-3 text-xs font-mono uppercase tracking-widest text-white/55 max-w-[220px]">
+                    {metric.label}
+                  </span>
+                </div>
+                <div class="flex flex-col justify-between text-right">
+                  <div class="flex items-center gap-3 justify-end">
+                    <span class="hw-badge hw-badge-cyan">{work.data.category}</span>
+                    <span class="text-[72px] xl:text-[88px] font-display font-black text-white/15 leading-none">{indexLabel}</span>
+                  </div>
+                  <div class="space-y-5">
+                    <h3 class="text-4xl xl:text-5xl font-display font-bold text-white leading-tight tracking-tight">
+                      {work.data.title}
+                    </h3>
+                    <p class="text-base xl:text-lg text-white/70 leading-relaxed ml-auto max-w-sm">
+                      {work.data.summary}
+                    </p>
+                    <div class="flex flex-wrap gap-2 justify-end pt-1">
+                      {work.data.stack.slice(0, 4).map((tech) => (
+                        <span class="hw-stack-tag">{tech}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 전체 카드 링크 오버레이 (STEP 10) */}
+            <a
+              href={`/works/${work.id.replace(/\.mdx?$/, "")}`}
+              class="absolute inset-0 z-30"
+              aria-label={`${work.data.title} — 상세 보기`}
+              tabIndex={0}
+            ></a>
+          </article>
+        );
+      })}
+
+      <!-- 마지막 여백: 마지막 카드가 화면 끝에 딱 붙지 않게 -->
+      <div class="shrink-0 w-[8vw]" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- ===== 모바일: 세로 스택 (lg 미만) ===== -->
+  <div class="lg:hidden px-6 pb-24 space-y-5">
+    {featuredWorks.map((work, idx) => {
+      const gradient = CARD_GRADIENTS[idx];
+      const metric = CARD_METRICS[idx];
+      const indexLabel = String(idx + 1).padStart(2, "0");
+
+      return (
+        <article
+          class="mobile-work-card rounded-2xl overflow-hidden relative p-7"
+          style={`background: ${gradient};`}
+          aria-label={work.data.title}
+        >
+          {work.data.thumbnail && (
+            <>
+              <img
+                src={work.data.thumbnail}
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover opacity-20 z-0"
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <div class="absolute inset-0 bg-black/40 z-0" aria-hidden="true"></div>
+            </>
+          )}
+          <div class="relative z-10 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xl font-mono text-white/40">{indexLabel}</span>
+              <span class="hw-badge hw-badge-cyan">{work.data.category}</span>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-white leading-tight">
+              {work.data.title}
+            </h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              {work.data.summary}
+            </p>
+            <div class="pt-3 border-t border-white/10 flex items-baseline gap-2">
+              <span class="text-2xl font-display font-bold text-white">{metric.value}</span>
+              <span class="text-xs font-mono uppercase tracking-widest text-white/55">
+                {metric.label}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {work.data.stack.slice(0, 4).map((tech) => (
+                <span class="hw-stack-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+          {/* 모바일 카드 전체 링크 */}
+          <a
+            href={`/works/${work.id.replace(/\.mdx?$/, "")}`}
+            class="absolute inset-0"
+            aria-label={`${work.data.title} — 상세 보기`}
+          ></a>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  /* 배지 기본 (카드 위 사용 — 어두운 그라디언트 배경 대응) */
+  .hw-badge {
+    display: inline-block;
+    padding: 0.5rem 1.125rem;
+    font-size: 1.125rem;
+    font-family: "Quicksand Variable", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-weight: 500;
+    border-radius: 9999px;
+    border: 1px solid;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .hw-badge-cyan {
+    border-color: rgba(0, 212, 255, 0.55);
+    color: #00D4FF;
+  }
+  .hw-badge-outline {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.80);
+  }
+
+  /* 스택 태그 */
+  .hw-stack-tag {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.375rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+
+  const pinContainer = document.getElementById("horizontal-pin-container");
+  const track = document.getElementById("horizontal-track");
+
+  if (pinContainer && track && isDesktop && !prefersReducedMotion) {
+    gsap.to(track, {
+      x: () => -(track.scrollWidth - window.innerWidth),
+      ease: "none",
+      scrollTrigger: {
+        trigger: pinContainer,
+        start: "top top",
+        end: () => "+=" + (track.scrollWidth - window.innerWidth),
+        pin: true,
+        pinSpacing: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+      },
+    });
+  }
+</script>

@@ -1,0 +1,503 @@
+---
+// WorksGallery - 전체 works 하이브리드 Bento 갤러리 (STEP 6.5)
+// 4가지 카드 타입 자동 분기:
+//   A. image    — thumbnail 있는 프로젝트 (이미지 배경 + 하단 캡션)
+//   B. metric   — 숫자 지표 강조 (큰 숫자 + 라벨)
+//   C. highlight — 특성 문구 강조 (큰 문구 + 서브 라벨)
+//   D. default  — 제목 + 스택 태그
+// 카테고리 필터 + GSAP Flip 유지
+
+import { getCollection } from "astro:content";
+
+const allWorks = await getCollection("works");
+
+const sortedWorks = [...allWorks].sort((a, b) => {
+  if (a.data.featured && !b.data.featured) return -1;
+  if (!a.data.featured && b.data.featured) return 1;
+  if (a.data.featured && b.data.featured) {
+    return (a.data.order ?? 999) - (b.data.order ?? 999);
+  }
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+
+// 지표/특성 하드코딩 매핑 (실제 파일명 기준)
+const WORK_METRICS: Record<
+  string,
+  { type: "metric" | "highlight"; value: string; label?: string }
+> = {
+  // 지표 카드 (큰 숫자)
+  "tcg-commerce-platform":                     { type: "metric",    value: "43",      label: "zero-downtime migrations" },
+  "emission-allowance-adjustment-excel-macro":  { type: "metric",    value: "49만",    label: "cells auto-processed" },
+  "openalex-asia-country-check":                { type: "metric",    value: "92,470",  label: "records verified" },
+  // 특성 카드 (특성 문구)
+  "integrated-erp-system":                     { type: "highlight", value: "All-in-One",       label: "purchase · sales · inventory · CRM" },
+  "company-ai-assistant-rag":                  { type: "highlight", value: "Document AI",      label: "in-house corpus search" },
+  "nongshim-event-content-summary":            { type: "highlight", value: "Multi-source Sync", label: "instagram + homepage" },
+  "construction-band-auto-upload":             { type: "highlight", value: "무인 자동화",         label: "scheduled posting" },
+  "stock-bridge-32-64bit":                     { type: "highlight", value: "32/64bit Bridge",  label: "real-time data IPC" },
+  "naver-real-estate-telegram-alert":          { type: "highlight", value: "즉시 알림",           label: "real estate · Telegram" },
+};
+
+const CATEGORY_ACCENT: Record<string, string> = {
+  "소프트웨어 개발": "#00D4FF",
+  "자동화": "#00E5A0",
+  "웹사이트": "#9D5CFF",
+  "VBA / 매크로": "#FFB800",
+  "기타": "#FF5C9D",
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  "all": "All Works",
+  "소프트웨어 개발": "Software",
+  "자동화": "Automation",
+  "웹사이트": "Websites",
+  "VBA / 매크로": "VBA & Macros",
+  "기타": "Others",
+};
+
+const uniqueCategories = Array.from(new Set(sortedWorks.map((w) => w.data.category)));
+const filterCategories = ["all", ...uniqueCategories];
+const categoryCounts: Record<string, number> = { all: sortedWorks.length };
+uniqueCategories.forEach((cat) => {
+  categoryCounts[cat] = sortedWorks.filter((w) => w.data.category === cat).length;
+});
+
+function toSlug(id: string): string {
+  return id.replace(/\.mdx?$/, "");
+}
+
+function getCardType(slug: string, hasThumbnail: boolean): "image" | "metric" | "highlight" | "default" {
+  if (hasThumbnail) return "image";
+  const meta = WORK_METRICS[slug];
+  if (meta?.type === "metric") return "metric";
+  if (meta?.type === "highlight") return "highlight";
+  return "default";
+}
+---
+
+<section
+  id="works-gallery"
+  class="relative w-full bg-[var(--color-base)] py-24 md:py-32"
+  aria-label="All works"
+>
+  <!-- 배경 그리드 -->
+  <div
+    class="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
+    style="background-image: linear-gradient(var(--color-text-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-text-primary) 1px, transparent 1px); background-size: 80px 80px;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl xl:max-w-[1600px] px-6 md:px-10 lg:px-16 xl:px-20">
+    <!-- 섹션 헤더 -->
+    <div class="mb-12 md:mb-16">
+      <span class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent-cyan)]">
+        [ 004 ] all works
+      </span>
+      <h2 class="mt-4 text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-display font-light text-[var(--color-text-secondary)] max-w-3xl leading-tight">
+        Everything shipped.
+        <span class="text-[var(--color-text-primary)] font-normal">{sortedWorks.length} projects.</span>
+      </h2>
+    </div>
+
+    <!-- 필터 칩 -->
+    <div
+      class="filter-chips-container flex gap-3 overflow-x-auto pb-4 mb-8 -mx-6 px-6 md:mx-0 md:px-0"
+      role="tablist"
+      aria-label="Filter works by category"
+    >
+      {filterCategories.map((cat, idx) => (
+        <button
+          type="button"
+          class="filter-chip flex-shrink-0"
+          data-category={cat}
+          aria-pressed={idx === 0 ? "true" : "false"}
+          role="tab"
+        >
+          <span>{CATEGORY_LABELS[cat] ?? cat}</span>
+          <span class="filter-count">{categoryCounts[cat]}</span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Bento 그리드 -->
+    <div
+      id="works-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 xl:gap-6 auto-rows-[240px] md:auto-rows-[240px] xl:auto-rows-[280px] 2xl:auto-rows-[320px] grid-flow-dense"
+    >
+      {sortedWorks.map((work) => {
+        const slug = toSlug(work.id);
+        const isFeatured = work.data.featured;
+        const hasThumbnail = Boolean(work.data.thumbnail);
+        const cardType = getCardType(slug, hasThumbnail);
+        const meta = WORK_METRICS[slug];
+        const accentColor = CATEGORY_ACCENT[work.data.category] ?? "#666666";
+        const categoryLabel = CATEGORY_LABELS[work.data.category] ?? work.data.category;
+
+        return (
+          <a
+            href={`/works/${slug}`}
+            class:list={[
+              "work-card group relative rounded-xl overflow-hidden bg-[#12121A] hover:bg-[#1A1A26] transition-colors duration-300 border border-white/[0.06] hover:border-white/[0.12]",
+              isFeatured && "lg:col-span-2 lg:row-span-2 sm:col-span-2",
+            ]}
+            data-category={work.data.category}
+            data-featured={String(isFeatured)}
+            aria-label={`${work.data.title} — ${categoryLabel}`}
+          >
+            <!-- 좌측 accent 라인 -->
+            <div
+              class="accent-line"
+              style={`background-color: ${accentColor};`}
+              aria-hidden="true"
+            ></div>
+
+            {/* ===== 타입 A: 이미지 카드 ===== */}
+            {cardType === "image" && (
+              <>
+                <img
+                  src={work.data.thumbnail!}
+                  alt=""
+                  class="absolute inset-0 w-full h-full object-cover z-0"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 z-10 pointer-events-none"
+                  style="height:65%; background:linear-gradient(180deg,transparent 0%,rgba(10,10,15,0.6) 40%,rgba(10,10,15,0.96) 100%);"
+                  aria-hidden="true"
+                ></div>
+                <div class:list={[
+                  "relative z-20 h-full flex flex-col justify-end",
+                  isFeatured ? "p-6 md:p-8 xl:p-10" : "p-5 xl:p-6",
+                ]}>
+                  <h3 class:list={[
+                    "font-display font-bold text-white leading-tight tracking-tight",
+                    isFeatured ? "text-2xl md:text-3xl xl:text-4xl 2xl:text-5xl" : "text-lg md:text-xl xl:text-2xl",
+                  ]}>
+                    {work.data.title}
+                  </h3>
+                  <div class="mt-2 flex items-center gap-2 text-xs md:text-sm xl:text-base font-mono">
+                    <span style={`color:${accentColor};`} class="font-medium">{categoryLabel}</span>
+                    <span class="text-white/40">·</span>
+                    <span class="text-white/60">{new Date(work.data.date).getFullYear()}</span>
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* ===== 타입 B: 지표 카드 ===== */}
+            {cardType === "metric" && meta && (
+              <div class:list={[
+                "relative z-20 h-full flex flex-col justify-between",
+                isFeatured ? "p-6 md:p-8 xl:p-10" : "p-5 xl:p-6",
+              ]}>
+                <!-- 상단: 카테고리 + Featured 별 -->
+                <div class="flex items-start justify-between">
+                  <span
+                    class="text-xs md:text-sm xl:text-base font-mono font-medium"
+                    style={`color:${accentColor};`}
+                  >
+                    {categoryLabel}
+                  </span>
+                  {isFeatured && (
+                    <span class="featured-star" style={`color:${accentColor}; border-color:${accentColor}66;`}>★</span>
+                  )}
+                </div>
+                <!-- 중앙: 큰 숫자 -->
+                <div class="flex-1 flex flex-col justify-center">
+                  <span
+                    class:list={[
+                      "font-display font-bold leading-[0.88] tracking-tighter",
+                      isFeatured ? "text-6xl md:text-7xl xl:text-8xl 2xl:text-9xl" : "text-5xl md:text-6xl xl:text-7xl",
+                    ]}
+                    style={`color:${accentColor};`}
+                  >
+                    {meta.value}
+                  </span>
+                  {meta.label && (
+                    <span
+                      class:list={[
+                        "mt-2 font-mono uppercase tracking-wide",
+                        isFeatured ? "text-sm md:text-base xl:text-lg" : "text-xs md:text-sm",
+                      ]}
+                      style="color: rgba(255, 255, 255, 0.7) !important;"
+                    >
+                      {meta.label}
+                    </span>
+                  )}
+                </div>
+                <!-- 하단: 프로젝트명 -->
+                <h3 class:list={[
+                  "font-display font-bold text-white leading-tight tracking-tight",
+                  isFeatured ? "text-xl md:text-2xl xl:text-3xl" : "text-base md:text-lg xl:text-xl",
+                ]}>
+                  {work.data.title}
+                </h3>
+              </div>
+            )}
+
+            {/* ===== 타입 C: 특성 카드 ===== */}
+            {cardType === "highlight" && meta && (
+              <div class:list={[
+                "relative z-20 h-full flex flex-col justify-between",
+                isFeatured ? "p-6 md:p-8 xl:p-10" : "p-5 xl:p-6",
+              ]}>
+                <!-- 상단: 카테고리 + Featured 별 -->
+                <div class="flex items-start justify-between">
+                  <span
+                    class="text-xs md:text-sm xl:text-base font-mono font-medium"
+                    style={`color:${accentColor};`}
+                  >
+                    {categoryLabel}
+                  </span>
+                  {isFeatured && (
+                    <span class="featured-star" style={`color:${accentColor}; border-color:${accentColor}66;`}>★</span>
+                  )}
+                </div>
+                <!-- 중앙: 특성 문구 -->
+                <div class="flex-1 flex flex-col justify-center">
+                  <span
+                    class:list={[
+                      "font-display font-bold leading-[0.95] tracking-tight text-white",
+                      isFeatured ? "text-4xl md:text-5xl xl:text-6xl 2xl:text-7xl" : "text-2xl md:text-3xl xl:text-4xl",
+                    ]}
+                  >
+                    {meta.value}
+                  </span>
+                  {meta.label && (
+                    <span
+                      class:list={[
+                        "mt-3",
+                        isFeatured ? "text-sm md:text-base xl:text-lg" : "text-xs md:text-sm",
+                      ]}
+                      style="color: rgba(255, 255, 255, 0.7) !important;"
+                    >
+                      {meta.label}
+                    </span>
+                  )}
+                </div>
+                <!-- 하단: 프로젝트명 -->
+                <h3 class:list={[
+                  "font-display font-bold text-white leading-tight tracking-tight",
+                  isFeatured ? "text-xl md:text-2xl xl:text-3xl" : "text-base md:text-lg xl:text-xl",
+                ]}>
+                  {work.data.title}
+                </h3>
+              </div>
+            )}
+
+            {/* ===== 타입 D: default 카드 ===== */}
+            {cardType === "default" && (
+              <div class:list={[
+                "relative z-20 h-full flex flex-col justify-between",
+                isFeatured ? "p-6 md:p-8 xl:p-10" : "p-5 xl:p-6",
+              ]}>
+                <!-- 상단: 카테고리 -->
+                <span
+                  class="text-xs md:text-sm xl:text-base font-mono font-medium"
+                  style={`color:${accentColor};`}
+                >
+                  {categoryLabel}
+                </span>
+                <!-- 중앙: 프로젝트명 크게 -->
+                <div class="flex-1 flex flex-col justify-center">
+                  <h3 class:list={[
+                    "font-display font-bold text-white leading-tight tracking-tight",
+                    isFeatured ? "text-3xl md:text-4xl xl:text-5xl" : "text-xl md:text-2xl xl:text-3xl",
+                  ]}>
+                    {work.data.title}
+                  </h3>
+                </div>
+                <!-- 하단: 스택 태그 -->
+                <div class="flex flex-wrap gap-1.5">
+                  {work.data.stack.slice(0, isFeatured ? 4 : 3).map((tech) => (
+                    <span class="stack-tag">{tech}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <!-- 호버 화살표 -->
+            <div class="hover-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- 필터 결과 없음 -->
+    <div id="gallery-empty" class="hidden text-center py-16 text-[var(--color-text-muted)]">
+      <p class="text-lg">No works match this filter.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== 필터 칩 ===== */
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    font-family: "Quicksand Variable", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .filter-chip:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    color: var(--color-text-primary);
+  }
+  .filter-chip:focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 2px;
+  }
+  .filter-chip[aria-pressed="true"] {
+    background: var(--color-accent-cyan);
+    color: #0A0A0F;
+    border-color: var(--color-accent-cyan);
+    font-weight: 600;
+  }
+  .filter-chip[aria-pressed="true"] .filter-count {
+    color: #0A0A0F;
+    opacity: 0.7;
+  }
+  .filter-count {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+  }
+  .filter-chips-container::-webkit-scrollbar { height: 4px; }
+  .filter-chips-container::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+
+  /* ===== 카드 공통 ===== */
+  .work-card { will-change: transform; }
+  .work-card:focus-visible { outline: 2px solid var(--color-accent-cyan); outline-offset: 2px; }
+
+  /* 좌측 accent 라인 */
+  .accent-line {
+    position: absolute;
+    top: 5%;
+    left: 0;
+    width: 2px;
+    height: 30%;
+    z-index: 30;
+    border-radius: 0 1px 1px 0;
+    transition: height 500ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .work-card:hover .accent-line { height: 90%; }
+
+  /* Featured 별 마크 */
+  .featured-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.7rem;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    border: 1px solid;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  /* 스택 태그 */
+  .stack-tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    font-family: "Geist Mono Variable", ui-monospace, monospace;
+    color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.25rem;
+  }
+
+  /* 호버 화살표 */
+  .hover-arrow {
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 30;
+    color: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .work-card:hover .hover-arrow { opacity: 1; transform: translate(0, 0); }
+
+  /* 필터링된 카드 (Flip) */
+  .work-card.is-filtered-out {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85);
+    visibility: hidden;
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .work-card, .accent-line, .hover-arrow { transition: none !important; }
+    .hover-arrow { opacity: 1; transform: translate(0, 0); }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { Flip } from "gsap/Flip";
+
+  gsap.registerPlugin(Flip);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const chips = document.querySelectorAll<HTMLButtonElement>(".filter-chip");
+  const cards = document.querySelectorAll<HTMLElement>(".work-card");
+  const emptyMsg = document.getElementById("gallery-empty");
+
+  function updateChipStates(active: HTMLButtonElement) {
+    chips.forEach((c) => c.setAttribute("aria-pressed", c === active ? "true" : "false"));
+  }
+
+  function filterCards(category: string) {
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = category === "all" || card.dataset.category === category;
+      show ? card.classList.remove("is-filtered-out") : card.classList.add("is-filtered-out");
+      if (show) visible++;
+    });
+    if (emptyMsg) emptyMsg.classList.toggle("hidden", visible > 0);
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const category = chip.dataset.category ?? "all";
+
+      if (prefersReducedMotion) {
+        updateChipStates(chip);
+        filterCards(category);
+        return;
+      }
+
+      const state = Flip.getState(cards, { props: "opacity" });
+      updateChipStates(chip);
+      filterCards(category);
+      Flip.from(state, {
+        duration: 0.6,
+        ease: "power2.inOut",
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }),
+        onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.85, duration: 0.3, ease: "power2.in" }),
+      });
+    });
+  });
+</script>

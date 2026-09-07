@@ -1,0 +1,174 @@
+---
+// HeroBrand - 첫 진입 섹션
+// - Kling AI 생성 YC 브랜드 영상 배경 (5초, 1920x1080)
+// - 영상 3초 후 카피 fade in
+// - 영상 한 번 재생 후 마지막 프레임 유지 (loop 없음)
+// - 데스크톱: ScrollTrigger pin (2배 스크롤) + 후반부 fade out
+// - 모바일: pin 없이 자동 재생
+// - prefers-reduced-motion: 영상 대신 poster 이미지만 표시
+---
+
+<section
+  id="hero-brand"
+  class="relative w-full h-screen overflow-hidden bg-[var(--color-base)]"
+  aria-label="히어로 섹션 - 와이씨컴퍼니 브랜드"
+>
+  <!-- 배경 영상 (풀스크린 커버) -->
+  <video
+    id="hero-video"
+    class="absolute inset-0 w-full h-full object-cover z-0"
+    src="/videos/yc-hero.mp4"
+    poster="/videos/yc-hero-poster.jpg"
+    autoplay
+    muted
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+  ></video>
+
+  <!-- 배경 어둡게 오버레이 (카피 가독성 확보) -->
+  <div
+    class="absolute inset-0 z-10 pointer-events-none"
+    style="background: linear-gradient(180deg, rgba(10,10,15,0) 0%, rgba(10,10,15,0) 50%, rgba(10,10,15,0.5) 100%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- 대형 카피 (초기 숨김, 영상 3초 후 fade in) -->
+  <div
+    id="hero-copy"
+    class="absolute inset-x-0 bottom-[12vh] z-20 flex flex-col items-center justify-center px-6 opacity-0 pointer-events-none"
+    style="transform: translateY(2rem);"
+  >
+    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold text-center leading-[1.05] tracking-tight">
+      <span class="block text-[var(--color-text-primary)]">Systems that</span>
+      <span
+        class="block bg-gradient-to-r from-[var(--color-accent-cyan)] to-[var(--color-accent-purple)] bg-clip-text text-transparent pb-2"
+      >
+        build themselves
+      </span>
+    </h1>
+    <p class="mt-6 md:mt-8 text-base md:text-lg text-[var(--color-text-secondary)] font-mono">
+      결과물로 증명하는 소프트웨어 개발
+    </p>
+  </div>
+
+  <!-- 스크롤 힌트 (데스크톱 전용, 카피 등장 이후 표시) -->
+  <div
+    id="scroll-hint"
+    class="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-2 opacity-0"
+    aria-hidden="true"
+  >
+    <span class="text-xs font-mono text-[var(--color-text-muted)] uppercase tracking-widest">
+      scroll
+    </span>
+    <div class="w-px h-8 bg-gradient-to-b from-[var(--color-accent-cyan)] to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+
+  const section = document.getElementById("hero-brand");
+  const video = document.getElementById("hero-video") as HTMLVideoElement | null;
+  const copy = document.getElementById("hero-copy");
+  const scrollHint = document.getElementById("scroll-hint");
+
+  if (!section || !video || !copy) {
+    console.error("[HeroBrand] Required elements missing");
+  } else {
+    if (prefersReducedMotion) {
+      // 접근성: 영상 정지, poster만 표시, 카피 즉시 노출
+      video.pause();
+      video.removeAttribute("autoplay");
+      if (video.duration) {
+        video.currentTime = video.duration;
+      }
+      gsap.set(copy, { opacity: 1, y: 0 });
+      if (scrollHint) gsap.set(scrollHint, { opacity: 1 });
+    } else {
+      // ===== 영상: 한 번 재생 후 마지막 프레임 유지 =====
+      video.addEventListener("ended", () => {
+        video.pause();
+        if (video.duration) {
+          video.currentTime = video.duration - 0.05;
+        }
+      });
+
+      // ===== 카피 fade in: 영상 시작 3초 후 =====
+      const copyDelay = 3.0;
+      gsap.to(copy, {
+        opacity: 1,
+        y: 0,
+        duration: 1.0,
+        ease: "power3.out",
+        delay: copyDelay,
+      });
+      if (scrollHint) {
+        gsap.to(scrollHint, {
+          opacity: 1,
+          duration: 0.6,
+          ease: "power2.out",
+          delay: copyDelay + 0.5,
+        });
+      }
+
+      // ===== 데스크톱만: Pin + Fade out =====
+      if (isDesktop) {
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: "+=100%",
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+        });
+
+        // 영상 fade out (살짝 scale up 포함)
+        gsap.to(video, {
+          opacity: 0,
+          scale: 1.08,
+          ease: "power2.in",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top-=40%",
+            end: "top top-=100%",
+            scrub: 0.5,
+          },
+        });
+
+        // 카피 fade out
+        gsap.to(copy, {
+          opacity: 0,
+          y: -20,
+          ease: "power2.in",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top-=60%",
+            end: "top top-=100%",
+            scrub: 0.5,
+          },
+        });
+
+        // 스크롤 힌트 fade out (일찍 사라짐)
+        if (scrollHint) {
+          gsap.to(scrollHint, {
+            opacity: 0,
+            ease: "power2.in",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top-=20%",
+              end: "top top-=50%",
+              scrub: 0.5,
+            },
+          });
+        }
+      }
+    }
+  }
+</script>
