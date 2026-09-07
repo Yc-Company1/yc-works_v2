@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://yc-works.vercel.app',  // ⚠️ STEP 12 배포 확정 시 실제 URL로 교체
+  site: 'https://yc-works-v2.vercel.app',  // ⚠️ STEP 12 배포 확정 시 실제 URL로 교체
   integrations: [
     react(),
     sitemap({

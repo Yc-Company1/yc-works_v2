@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yc-works.vercel.app/sitemap-index.xml
+Sitemap: https://yc-works-v2.vercel.app/sitemap-index.xml
