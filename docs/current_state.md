@@ -4,7 +4,7 @@
 > 매 작업 완료 시 최신 상태로 덮어쓴다.
 
 **마지막 업데이트**: 2026-09-29
-**현재 STEP**: STEP 12.2 완료 — review-13.md (정**, 5.0★, '상위 3%') 태그 완성 + 날짜 업데이트
+**현재 STEP**: STEP 12.1 완료 — 모바일 5가지 핵심 fix (Hero 위치 / WorksGallery Featured / 상세 Hero / Platforms 줄바꿈 / Reviews 카드)
 
 ---
 

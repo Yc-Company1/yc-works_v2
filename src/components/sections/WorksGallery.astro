@@ -451,6 +451,43 @@ function getCardType(slug: string, hasThumbnail: boolean): "image" | "metric" | 
     .work-card, .accent-line, .hover-arrow { transition: none !important; }
     .hover-arrow { opacity: 1; transform: translate(0, 0); }
   }
+
+  /* ===== STEP 12.1: WorksGallery 모바일 최적화 ===== */
+  @media (max-width: 767px) {
+    /* 카드 높이 + 간격 축소 */
+    #works-grid {
+      grid-auto-rows: 200px !important;
+      gap: 0.75rem !important;
+    }
+
+    /* Featured 카드도 1×1 일반 크기로 정규화 */
+    .work-card[data-featured="true"] {
+      grid-column: span 1 !important;
+      grid-row: span 1 !important;
+    }
+
+    /* 지표 카드 큰 숫자 축소 */
+    .work-card span[class*="text-6xl"],
+    .work-card span[class*="text-7xl"],
+    .work-card span[class*="text-8xl"],
+    .work-card span[class*="text-9xl"] {
+      font-size: 1.875rem !important;
+      line-height: 0.95 !important;
+    }
+
+    /* 특성 카드 텍스트 축소 */
+    .work-card span[class*="text-4xl"],
+    .work-card span[class*="text-5xl"] {
+      font-size: 1.5rem !important;
+      line-height: 1.05 !important;
+    }
+
+    /* 프로젝트 타이틀 */
+    .work-card h3 {
+      font-size: 0.9rem !important;
+      line-height: 1.3 !important;
+    }
+  }
 </style>
 
 <script>

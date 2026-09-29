@@ -354,6 +354,40 @@ const CATEGORY_ACCENT: Record<string, string> = {
   .star-filled { color: #FFB800 !important; }
   .star-empty  { color: rgba(255, 255, 255, 0.18) !important; }
 
+  /* ===== STEP 12.1: ReviewsMarquee 모바일 최적화 ===== */
+  @media (max-width: 767px) {
+    /* 헤딩 폰트 축소 */
+    #reviews-marquee h2 > span {
+      font-size: 1.625rem !important;
+      line-height: 1.15 !important;
+    }
+
+    /* 리뷰 카드 너비 축소 */
+    .review-card {
+      width: 270px !important;
+      min-height: 195px !important;
+    }
+
+    /* 리뷰 본문 폰트 축소 */
+    .review-body {
+      font-size: 0.825rem !important;
+      line-height: 1.5 !important;
+    }
+
+    /* 아바타 축소 */
+    .review-avatar {
+      width: 2rem !important;
+      height: 2rem !important;
+      font-size: 0.875rem !important;
+    }
+
+    /* 태그 pill 축소 */
+    .review-tag {
+      font-size: 0.65rem !important;
+      padding: 0.15rem 0.5rem !important;
+    }
+  }
+
   /* ===== Reduced Motion ===== */
   @media (prefers-reduced-motion: reduce) {
     .reviews-marquee-track,

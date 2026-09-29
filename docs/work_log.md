@@ -1026,6 +1026,49 @@ CARD_WATERMARKS 업데이트:
 
 ---
 
+## [2026-09-29] STEP 12.1: 모바일 5가지 핵심 fix
+
+### 수정된 파일 및 변경 내용
+
+**1. HeroBrand.astro** (신규 `<style>` 블록 추가)
+- 모바일/태블릿(< 1024px): `#hero-copy`를 `top:0 bottom:0`으로 수직 중앙 정렬
+  - 기존 `bottom-[12vh]` 고정 → iOS Safari 뷰포트 이슈 + 상단 여백 과다 해결
+  - `padding-top: 80px`으로 fixed 헤더 겹침 방지
+- 모바일(< 768px): h1 `clamp(2rem, 9vw, 2.75rem)`, p 0.875rem
+
+**2. WorksGallery.astro** (`<style>` 블록 하단 추가)
+- `#works-grid`: `grid-auto-rows: 200px`, `gap: 0.75rem`
+- `.work-card[data-featured="true"]`: `grid-column/row: span 1` (sm:col-span-2 강제 정규화)
+- 지표 숫자 span(text-6xl~9xl): 1.875rem
+- 특성 텍스트 span(text-4xl~5xl): 1.5rem
+- h3: 0.9rem
+
+**3. [slug].astro** (`<style>` 블록 하단 추가)
+- 모바일/태블릿(< 1024px): 그리드 DOM 순서 변경 → 제목 먼저, 썸네일 나중 (order 재지정)
+- 모바일(< 768px): Hero padding 축소, h1 clamp 크기, placeholder aspect-ratio 16/5, Key Metric span.font-black.tracking-tighter 2.5rem
+
+**4. PlatformsShowcase.astro** (`<style>` 블록 하단 추가)
+- `#platforms-showcase h2 span`: display:block → "clients.Building" 붙어보임 해결
+- `.platform-card`: 340px (기존 400px)
+- `.platform-card h3`: 1.75rem
+- `.platform-card p`: 0.875rem
+
+**5. ReviewsMarquee.astro** (`<style>` 블록 하단 추가)
+- `#reviews-marquee h2 > span`: 1.625rem
+- `.review-card`: 270px 너비, min-height 195px
+- `.review-body`: 0.825rem
+- `.review-avatar`: 2rem×2rem
+- `.review-tag`: 0.65rem
+
+**6. global.css** (하단 추가)
+- `html { overflow-x: hidden }` — 전체 사이트 가로 스크롤 방지
+- `@media (max-width: 767px) [class*="marquee"] { overflow: hidden }` — 마퀴 클리핑 안전망
+
+### 빌드 결과
+- `npm run build`: ✅ 성공 — 16 page(s) in 1.98s (에러 0건)
+
+---
+
 ## [2026-09-29] STEP 12.2: 신규 리뷰 (정**, 5.0★, '상위 3%') 완성
 
 ### 발견 사항

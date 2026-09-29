@@ -65,6 +65,33 @@
   </div>
 </section>
 
+<style>
+  /* ===== STEP 12.1: HeroBrand 모바일 최적화 ===== */
+
+  /* 모바일/태블릿: 카피를 바텀 고정 대신 수직 중앙 정렬 */
+  @media (max-width: 1023px) {
+    #hero-copy {
+      top: 0 !important;
+      bottom: 0 !important;
+      padding-top: 80px !important;   /* fixed 헤더 높이 + 여유 */
+      padding-bottom: 4rem !important;
+      justify-content: center !important;
+    }
+  }
+
+  /* 모바일: h1 크기 축소 + p 간격 조정 */
+  @media (max-width: 767px) {
+    #hero-copy h1 {
+      font-size: clamp(2rem, 9vw, 2.75rem) !important;
+      line-height: 1.1 !important;
+    }
+    #hero-copy p {
+      margin-top: 1rem !important;
+      font-size: 0.875rem !important;
+    }
+  }
+</style>
+
 <script>
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";

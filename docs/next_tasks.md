@@ -455,6 +455,7 @@
 - [x] `package.json` engines.node 완화: >=22.12.0 → >=20.0.0 (Vercel 호환)
 - [x] `README.md` Vercel 배포 내용으로 업데이트
 - [x] 최종 `npm run build` 성공 — 16 page(s) + sitemap in 1.99s
+- [x] **STEP 12.1**: 모바일 5가지 fix (Hero 중앙 정렬 / WorksGallery Featured 정규화 / 상세 페이지 Hero 순서+크기 / PlatformsShowcase 줄바꿈 / ReviewsMarquee 카드 축소)
 - [x] **STEP 12.2**: review-13.md (정**, 5.0★, '상위 3%') tags 5개 완성 + date "1달 전" 업데이트
 - [ ] **형님 PART 2**: GitHub repo 생성 → git push → Vercel import → Deploy
 - [ ] 배포 URL 확인 → 실제 URL이 다르면 astro.config.mjs + robots.txt 수정 후 재push

@@ -260,6 +260,31 @@ const marqueeItems = [...sortedPlatforms, ...sortedPlatforms];
     }
   }
 
+  /* ===== STEP 12.1: PlatformsShowcase 모바일 최적화 ===== */
+  @media (max-width: 767px) {
+    /* 헤딩 span을 block으로 → "clients.Building" 붙어보임 방지 */
+    #platforms-showcase h2 span {
+      display: block !important;
+    }
+
+    /* 마퀴 카드 높이 축소 */
+    .platform-card {
+      height: 340px !important;
+    }
+
+    /* 카드 내 플랫폼명 축소 */
+    .platform-card h3 {
+      font-size: 1.75rem !important;
+      line-height: 1.1 !important;
+    }
+
+    /* 태그라인 축소 */
+    .platform-card p {
+      font-size: 0.875rem !important;
+      line-height: 1.5 !important;
+    }
+  }
+
   /* ===== Reduced Motion ===== */
   @media (prefers-reduced-motion: reduce) {
     .platforms-marquee-track {
