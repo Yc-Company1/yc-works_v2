@@ -1,14 +1,16 @@
 ---
 reviewerInitial: "정"
-reviewerFull: "정** (인증)"
+reviewerFull: "정** (결제인증)"
 verified: true
-date: "2일 전"
+date: "1달 전"
 rating: 5
 category: "소프트웨어 개발"
 tags:
   - "가격 대비 만족스러워요"
   - "결과물 완성도가 높아요"
   - "요청사항을 정확히 반영해요"
+  - "작업 속도가 빨라요"
+  - "진행 상황을 수시로 공유해요"
 order: 13
 featured: true
 ---
