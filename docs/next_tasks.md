@@ -542,3 +542,18 @@ git push -u origin main
 
 **완료 조건**: 제목·라벨 세리프(명함 고급 전통 톤) + 본문 Pretendard 가독성 + 각진 느낌 소멸. ✅
 **남은 확인 (형님)**: 로컬 `npm run dev`에서 세리프 렌더링/폰트 로딩(DevTools Network에 fraunces·noto-serif-kr, jetbrains 없음) 확인 → push
+
+---
+
+## STEP 14.3: Hero 배경 영상 풀블리드 + 투명화 ✅
+
+- [x] HeroBrand.astro 완전 재구성 (우측 영상 카드 제거 → 단일 max-w-4xl 레이아웃)
+- [x] 배경 풀블리드 영상(opacity 0.22, 모바일 0.18) + 다크 그라디언트 오버레이
+- [x] 금색 radial 글로우 + 미세 그리드 + text-shadow(가독성)
+- [x] 상단 뱃지·보조 CTA backdrop-blur 글래스 + 하단 scroll 유도(세리프 italic)
+- [x] reduced-motion 시 영상 숨김 / 모바일 패딩 축소
+- [x] `npm run build` ✓ 17 pages, 에러 0건
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: 우측 영상 카드 소멸 + 배경 풀블리드 영상 시네마틱 통일감 + 영상 위 텍스트 가독성. ✅
+**남은 확인 (형님)**: 로컬 `npm run dev` 데스크톱/모바일 가독성 체크(영상 밝기 조정 필요 시 opacity/brightness 튜닝) → push

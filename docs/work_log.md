@@ -1195,3 +1195,20 @@ CARD_WATERMARKS 업데이트:
 - ProcessSteps: 단계 번호(01~06) `--font-mono-tech` → `--font-display` italic(Fraunces 세리프 숫자), 크기 text-base/lg로 확대
 - works/[slug].astro: work-prose 제목 "Space Grotesk Variable" → `var(--font-display-kr)` (stack-tag·code는 Geist Mono 유지)
 - 검증: grep "Space Grotesk"/"jetbrains"/"font-mono-tech" 0건, dist에 fraunces·noto-serif-kr woff2 번들 + jetbrains 0건 확인, `npm run build` ✓ 17 pages
+
+## [2026-12-18] STEP 14.3: Hero 배경 영상 풀블리드 + 투명화
+
+### 무엇 / 왜
+형님 피드백 "우측 영상 카드가 따로 노는 느낌". 영상을 Hero 배경 전체에 깔고 투명화해 텍스트와 한 덩어리 시네마틱 통일감 확보.
+
+- HeroBrand.astro 완전 재구성 (기존 12-column grid + 우측 영상 카드 폐기)
+- 배경 video 레이어: absolute inset-0, object-cover, opacity 0.22 + filter saturate(0.85) brightness(0.9), z-0 (poster 유지)
+- 다크 그라디언트 오버레이 z-1: 검정 65~82% + radial → 텍스트 가독성
+- 금색 radial 글로우 z-2 (우측, 명함 톤) + 미세 그리드 z-3
+- 콘텐츠 z-10 단일 레이아웃(max-w-4xl): 뱃지 → h1 → 서브카피 → CTA 2개 → 신뢰 지표
+- h1·p에 text-shadow(영상 위 가독성), 상단 뱃지 bg-black/40 + backdrop-blur 글래스
+- 보조 CTA "포트폴리오 보기" backdrop-blur + hover: 인라인 onmouseover/out 대신 `.hero-secondary-cta:hover` CSS로 처리(인라인 핸들러 제거, 코드 스타일 일치)
+- 하단 중앙 scroll 유도(animate-bounce, 세리프 italic)
+- 모바일(max 767px): 영상 opacity 0.18, 패딩 축소 / reduced-motion: 영상 display:none + bounce 정지
+- 검증: `npm run build` ✓ 17 pages, 에러 0건
+- 참고: 금색 Kling 영상 받으면 `/videos/yc-hero.mp4` 덮어쓰기만 하면 교체 완료
