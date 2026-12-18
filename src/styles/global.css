@@ -1,10 +1,15 @@
 /* Variable fonts - self-hosted via Fontsource */
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
-@import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/quicksand";
 @import "@fontsource-variable/manrope";
-@import "@fontsource-variable/jetbrains-mono";
+
+/* STEP 14.2: 고급 세리프 톤 (제목·라벨) */
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/standard-italic.css";
+@import "@fontsource/noto-serif-kr/400.css";
+@import "@fontsource/noto-serif-kr/500.css";
+@import "@fontsource/noto-serif-kr/700.css";
 
 @import "tailwindcss";
 
@@ -24,11 +29,11 @@
   --color-accent-cyan: #D4AF37;
   --color-accent-purple: #FFD700;
 
-  /* 폰트 */
-  --font-sans: "Geist Variable", "Pretendard Variable", system-ui, sans-serif;
+  /* 폰트 (STEP 14.2: 세리프 디스플레이 + Pretendard 본문) */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "Pretendard Variable", ui-monospace, monospace;
-  --font-display: "Space Grotesk Variable", "Pretendard Variable", system-ui, sans-serif;
-  --font-numeric: "Manrope Variable", "Pretendard Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Noto Serif KR", serif;
+  --font-numeric: "Manrope Variable", "Fraunces Variable", sans-serif;
 
   /* 브레이크포인트 커스텀 */
   --breakpoint-3xl: 1920px;
@@ -97,10 +102,15 @@ html {
   }
 }
 
-/* ========== STEP 13 Phase B: 라벨 톤 + 숫자 폰트 ========== */
-h2, h3, h4 {
+/* ========== STEP 14.2: 제목 세리프 (한글 Noto Serif KR 우선) ========== */
+h1, h2, h3, h4 {
+  font-family: var(--font-display-kr);
+  letter-spacing: -0.015em;
+}
+
+/* 영문 전용 디스플레이 (Fraunces 우선) */
+.font-display-en {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
 }
 
 .numeric,
@@ -129,33 +139,36 @@ h2, h3, h4 {
   --color-gold-dark: #B8860B;
   --gradient-gold: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
 
-  /* STEP 14.1: 개발자 신뢰 톤 모노스페이스 */
-  --font-mono-tech: "JetBrains Mono Variable", "JetBrains Mono", "Geist Mono Variable", ui-monospace, monospace;
+  /* STEP 14.2: 세리프 디스플레이 토큰 */
+  --font-display-kr: "Noto Serif KR", "Fraunces Variable", serif;
+  --font-label: "Fraunces Variable", "Noto Serif KR", serif;
 }
 
-/* ========== STEP 14.1: 섹션 상단 모노스페이스 라벨 ========== */
+/* ========== STEP 14.2: 섹션 라벨 (세리프 italic, 부드러움) ========== */
 .section-label {
-  font-family: var(--font-mono-tech);
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(212, 175, 55, 0.85);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 .section-label::before {
   content: "";
   display: inline-block;
-  width: 24px;
+  width: 32px;
   height: 1px;
   background: rgba(212, 175, 55, 0.6);
 }
 
 @media (min-width: 768px) {
   .section-label {
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
 }
 

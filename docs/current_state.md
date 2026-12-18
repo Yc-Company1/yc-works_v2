@@ -4,8 +4,10 @@
 > 매 작업 완료 시 최신 상태로 덮어쓴다.
 
 **마지막 업데이트**: 2026-12-18
-**현재 STEP**: STEP 14.1 완료 — Software 카테고리 금색 통일 + JetBrains Mono 도입 + 섹션 모노 라벨
+**현재 STEP**: STEP 14.2 완료 — 고급 세리프 폰트 전환 (명함 톤)
 
+> STEP 14.2: 폰트 시스템 세리프 중심 재설계. ① 설치 `@fontsource-variable/fraunces` + `@fontsource/noto-serif-kr`(400/500/700), 제거 `@fontsource-variable/jetbrains-mono`. ② `@theme` 폰트 토큰 재정의: `--font-sans`→Pretendard 우선, `--font-display`→"Fraunces Variable","Noto Serif KR",serif, `--font-numeric`→Manrope 유지. `:root`에 `--font-display-kr`(Noto Serif KR 우선)·`--font-label` 추가, `--font-mono-tech` 제거. ③ 전역 h1~h4 세리프(`--font-display-kr`). ④ `.section-label` 모노 대문자 → 세리프 italic 소문자 금색, 라벨 9개 Title Case 재작성(Services/By the Numbers/Selected Works/Our Platforms/Client Reviews/Our Process/Frequently Asked/Get in Touch/Business Card). ⑤ HeroBrand 뱃지 Pretendard 복귀 + h1 세리프 명시, ProcessSteps 번호 Fraunces italic, works/[slug] work-prose 제목 세리프. 본문 Pretendard·숫자 Manrope 유지. `npm run build` ✓ 17 pages.
+>
 > STEP 14.1: ① CATEGORY 맵 Software #00D4FF→#D4AF37 (FeaturedWorksGrid / works 리스트 / 상세 [slug]) → 상세 페이지도 금색 통일, ② `@fontsource-variable/jetbrains-mono` 설치 + `--font-mono-tech` 토큰 + `.section-label` 공통 클래스(모노·대문자·금색 좌측 라인), ③ 8개 섹션 상단 모노 라벨(SERVICES/BY THE NUMBERS/WORKS/PLATFORMS/REVIEWS/PROCESS/FAQ/CONTACT/BUSINESS CARD), ④ Hero 뱃지 + ProcessSteps 번호 JetBrains Mono. `npm run build` ✓ 17 pages.
 >
 > STEP 14 Part 1(가독성): global.css 전역 안전망(opacity 최소 밝기 보장 + text-black 금지) + 각 섹션 중요 텍스트 인라인 style 이중 보강(ServicesIntro/FeaturedWorksGrid/PlatformsShowcase/ReviewsGrid/ProcessSteps/FAQ/works 리스트).

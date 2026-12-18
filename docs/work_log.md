@@ -1173,3 +1173,25 @@ CARD_WATERMARKS 업데이트:
 - ProcessSteps 단계 번호(01~06) 폰트 `--font-numeric` → `--font-mono-tech` (각진 코드 느낌)
 - ImpactNumbers 큰 숫자(20+/5.0/6/4)는 Manrope 유지(안정·신뢰 톤)
 - 검증: `npm run build` ✓ 17 pages, 에러 0건
+
+## [2026-12-18] STEP 14.2: 고급 세리프 폰트 전환 (명함 톤)
+
+### 무엇 / 왜
+형님 피드백 "전부 딱딱, 고급 세리프 명함 톤 원함". STEP 14.1의 JetBrains Mono(각진 코드 폰트)와 Space Grotesk(지오메트릭 산스)를 걷어내고 제목·라벨을 세리프로 전환. 본문은 가독성 위해 Pretendard 유지.
+
+- 설치: `@fontsource-variable/fraunces`(영문 세리프, 이탤릭 포함), `@fontsource/noto-serif-kr`(한글 세리프, weight 400/500/700 import — 900은 미사용이라 제외)
+- 제거: `@fontsource-variable/jetbrains-mono` (uninstall + @import 삭제 + `--font-mono-tech` 토큰 삭제)
+- global.css @import 정리: space-grotesk @import 제거(패키지는 잔존하나 미로드), fraunces(standard + standard-italic) + noto-serif-kr 추가
+- `@theme` 폰트 토큰 재정의:
+  - `--font-sans`: Pretendard Variable 우선 (기존 Geist 우선 → 변경)
+  - `--font-display`: "Fraunces Variable","Noto Serif KR",serif (기존 Space Grotesk → 변경)
+  - `--font-numeric`: Manrope Variable 유지
+  - `--font-mono`: Geist Mono 유지(메타바·코드블록·전화번호 등 font-mono 사용처 보존)
+- `:root` 신규 토큰: `--font-display-kr`("Noto Serif KR" 우선 → 한글 제목), `--font-label`("Fraunces Variable" 우선 → 라벨 영문)
+- 전역 규칙: `h1,h2,h3,h4 { font-family: var(--font-display-kr); letter-spacing:-0.015em }` + `.font-display-en` 유틸 추가
+- `.section-label` 재설계: 모노·대문자·0.25em → 세리프 italic·소문자·0.02em·금색 rgba(212,175,55,0.85) + ::before 금색 32px 라인
+- 섹션 라벨 9개 Title Case 재작성: Services / By the Numbers / Selected Works / Our Platforms / Client Reviews / Our Process / Frequently Asked / Get in Touch / Business Card
+- HeroBrand: 상단 뱃지 font-mono-tech 제거(Pretendard 복귀), h1에 `font-family: var(--font-display-kr)` 명시(기존 font-display 클래스 대체)
+- ProcessSteps: 단계 번호(01~06) `--font-mono-tech` → `--font-display` italic(Fraunces 세리프 숫자), 크기 text-base/lg로 확대
+- works/[slug].astro: work-prose 제목 "Space Grotesk Variable" → `var(--font-display-kr)` (stack-tag·code는 Geist Mono 유지)
+- 검증: grep "Space Grotesk"/"jetbrains"/"font-mono-tech" 0건, dist에 fraunces·noto-serif-kr woff2 번들 + jetbrains 0건 확인, `npm run build` ✓ 17 pages

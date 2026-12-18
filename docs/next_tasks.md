@@ -525,3 +525,20 @@ git push -u origin main
 
 **완료 조건**: 상세 페이지 Software 라벨 금색 + 전 섹션 모노 라벨 + 명함 뒷면 톤 통일감. ✅
 **남은 확인 (형님)**: 로컬 `npm run dev` 수동 체크 → git add/commit/push → 재배포
+
+---
+
+## STEP 14.2: 고급 세리프 폰트 전환 (명함 톤) ✅
+
+- [x] 설치 fraunces + noto-serif-kr(400/500/700), 제거 jetbrains-mono
+- [x] global.css @import 정리(space-grotesk 로드 제거, 세리프 추가) + `--font-mono-tech` 삭제
+- [x] `@theme` 토큰 재정의(sans→Pretendard / display→Fraunces·Noto Serif KR) + `:root` --font-display-kr·--font-label
+- [x] 전역 h1~h4 세리프 + `.section-label` 세리프 italic 금색
+- [x] 섹션 라벨 9개 Title Case 재작성
+- [x] HeroBrand 뱃지 Pretendard 복귀 + h1 세리프, ProcessSteps 번호 Fraunces italic, works/[slug] work-prose 제목 세리프
+- [x] 본문 Pretendard / 숫자 Manrope 유지, 각진 폰트(JetBrains·Space Grotesk) 완전 제거
+- [x] `npm run build` ✓ 17 pages, 에러 0건
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: 제목·라벨 세리프(명함 고급 전통 톤) + 본문 Pretendard 가독성 + 각진 느낌 소멸. ✅
+**남은 확인 (형님)**: 로컬 `npm run dev`에서 세리프 렌더링/폰트 로딩(DevTools Network에 fraunces·noto-serif-kr, jetbrains 없음) 확인 → push
