@@ -113,15 +113,11 @@ const marqueeReviews = [...others, ...others];
   </div>
 </section>
 
-<style>
-  /* ========== 마퀴 애니메이션 ========== */
+<style is:global>
+  /* ========== 마퀴 애니메이션 (STEP 15.1: scoped → is:global) ========== */
   .reviews-marquee-wrapper {
     width: 100%;
-  }
-
-  .reviews-marquee-track {
-    animation: reviews-scroll 60s linear infinite;
-    width: max-content;
+    overflow: hidden;
   }
 
   @keyframes reviews-scroll {
@@ -129,22 +125,35 @@ const marqueeReviews = [...others, ...others];
       transform: translateX(0);
     }
     100% {
-      transform: translateX(-50%);  /* 복제본 2배이므로 50%까지 */
+      transform: translateX(-50%);
     }
   }
 
-  /* 호버 시 멈춤 (데스크톱) */
-  .reviews-marquee-wrapper:hover .reviews-marquee-track {
-    animation-play-state: paused;
+  .reviews-marquee-track {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    width: max-content;
+    animation: reviews-scroll 60s linear infinite;
+    will-change: transform;
   }
 
-  /* 터치 시 멈춤 (모바일) */
+  @media (min-width: 768px) {
+    .reviews-marquee-track {
+      gap: 1.25rem;
+    }
+  }
+
+  /* 호버(데스크톱) · 터치(모바일) 시 멈춤 */
+  .reviews-marquee-wrapper:hover .reviews-marquee-track,
   .reviews-marquee-wrapper:active .reviews-marquee-track {
     animation-play-state: paused;
   }
 
-  /* 카드 hover 효과 */
+  /* 카드 */
   .reviews-marquee-card {
+    flex-shrink: 0;
+    width: 320px;
     transition: transform 0.3s ease, border-color 0.3s ease;
   }
   .reviews-marquee-card:hover {
@@ -152,13 +161,13 @@ const marqueeReviews = [...others, ...others];
     border-color: rgba(255, 184, 0, 0.3);
   }
 
-  /* CTA hover */
-  .reviews-cta:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-color: rgba(255, 255, 255, 0.24);
+  @media (min-width: 768px) {
+    .reviews-marquee-card {
+      width: 380px;
+    }
   }
 
-  /* 모바일: 마퀴 속도 조정 */
+  /* 모바일: 마퀴 속도 + 카드 폭 */
   @media (max-width: 767px) {
     .reviews-marquee-track {
       animation-duration: 45s;
@@ -168,7 +177,13 @@ const marqueeReviews = [...others, ...others];
     }
   }
 
-  /* prefers-reduced-motion: 마퀴 정지, 가로 스크롤로 전환 */
+  /* CTA hover */
+  .reviews-cta:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  /* prefers-reduced-motion: 마퀴 정지, 수동 가로 스크롤 */
   @media (prefers-reduced-motion: reduce) {
     .reviews-marquee-wrapper {
       overflow-x: auto;

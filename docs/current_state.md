@@ -4,8 +4,10 @@
 > 매 작업 완료 시 최신 상태로 덮어쓴다.
 
 **마지막 업데이트**: 2026-12-18
-**현재 STEP**: STEP 15 완료 — 프로젝트 썸네일 6장 적용 + 리뷰 마퀴 전환
+**현재 STEP**: STEP 15.1 완료 — Hero 영상 가시성 + 리뷰 마퀴 즉시 수정
 
+> STEP 15.1: ① Hero 영상(yc-hero.mp4, 오늘 교체됨)이 다크 오버레이(0.75~0.82) 밑 opacity 0.22라 거의 안 보이던 문제 → video opacity 0.22→0.4(모바일 0.18→0.28) + preload metadata→auto + filter 밝기 소폭 상향. ② ReviewsGrid 마퀴 CSS는 요소(max-content·@keyframes·2배 복제) 모두 정상이었으나 안정성 위해 `<style>`→`<style is:global>` 전환 + wrapper overflow:hidden 명시(.reviews-cta hover 규칙 보존). `npm run build` ✓ 17 pages.
+>
 > STEP 15 Part 1(썸네일): 6개 works MD에 `thumbnail` 필드 추가(tcg/construction-site-erp/food-company-event-summary/nz-souvenir-pos/company-ai-assistant-rag/emission) → FeaturedWorksGrid·상세 Hero·/works 리스트 자동 노출. `/works` 카드 상단에 16:9 썸네일 영역 신설(없는 9건은 카테고리 placeholder). 상세 페이지는 기존 Hero hasThumbnail 로직 그대로 활용(중복 섹션 미추가).
 > STEP 15 Part 2(리뷰 마퀴): ReviewsGrid 대표 1건 + 그리드 6건 → 대표 1건 + 가로 마퀴 16건(2배 복제 32카드, 60s/모바일 45s) 전환. 호버·터치 정지, 좌우 페이드 마스크, reduced-motion 시 수동 가로 스크롤. 리뷰 본문은 `review.body` 기반(스키마에 quote 필드 없음). `npm run build` ✓ 17 pages.
 >

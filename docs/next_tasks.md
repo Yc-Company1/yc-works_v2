@@ -574,3 +574,16 @@ git push -u origin main
 
 **완료 조건**: Featured·리스트 썸네일 노출 + 리뷰 16건 마퀴(호버 정지). ✅
 **남은 확인 (형님)**: 로컬 `npm run dev`에서 썸네일 6장/상세 썸네일/리뷰 마퀴 흐름·호버정지 확인 → push
+
+---
+
+## STEP 15.1: Hero 영상 가시성 + 리뷰 마퀴 즉시 수정 ✅
+
+- [x] 진단: 영상 파일명 일치·재생 정상이나 오버레이 밑 opacity 0.22라 안 보임 / 마퀴 요소 정상
+- [x] Hero: video opacity 0.22→0.4(모바일 0.28) + preload auto + filter 밝기 상향
+- [x] ReviewsGrid: `<style>`→`<style is:global>` + wrapper overflow:hidden (cta hover 보존)
+- [x] `npm run build` ✓ 17 pages, 번들 CSS에 reviews-scroll·max-content 확인
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: Hero 영상이 또렷이 보이고 리뷰 마퀴가 자동 흐름(호버 정지). ✅
+**남은 확인 (형님)**: 시크릿 모드 + Ctrl+Shift+R로 영상 재생/마퀴 흐름 재확인 → push

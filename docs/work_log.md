@@ -1236,3 +1236,17 @@ Featured 카드를 실제 작업 스크린샷으로 교체해 신뢰감↑, 리�
 - 복제본 카드 `aria-hidden="true"`(idx >= others.length)
 - CTA 버튼: 프롬프트의 인라인 onmouseover/out → `.reviews-cta:hover` CSS로 처리(인라인 핸들러 제거, 14.3과 동일 기조)
 - 검증: dist index.html에 reviews-marquee-card 32개 + 썸네일 6장 확인, `npm run build` ✓ 17 pages, 에러 0건
+
+## [2026-12-18] STEP 15.1: Hero 영상 가시성 + 리뷰 마퀴 즉시 수정
+
+### 진단
+- public/videos/: `yc-hero.mp4`(7.68MB, 오늘 14:31 교체됨) + `yc-hero-poster.jpg` 존재
+- HeroBrand src="/videos/yc-hero.mp4" → 파일명 일치 ✓, autoplay/muted/playsinline 모두 존재 ✓
+  → 영상은 재생되나 다크 오버레이(rgba 0.75/0.65/0.82) 밑 opacity 0.22라 사실상 안 보임(원인)
+- ReviewsGrid: width:max-content ✓, @keyframes reviews-scroll ✓, 2배 복제(32카드) ✓, 스코프드 `<style>`
+  → 요소는 정상. 안정성 위해 is:global 전환
+
+### 수정
+- HeroBrand: preload metadata→auto, `.hero-bg-video` opacity 0.22→0.4(모바일 0.18→0.28), filter saturate 0.85→0.9·brightness 0.9→0.95
+- ReviewsGrid: `<style>`→`<style is:global>`, `.reviews-marquee-wrapper`에 overflow:hidden 명시, track에 display:flex/gap/padding 직접 선언(Tailwind 의존 축소), `.reviews-cta:hover` 규칙 보존
+- 검증: dist 번들 CSS에 `reviews-scroll` 키프레임 + `max-content` 존재, home index.html에 yc-hero.mp4 ref, `npm run build` ✓ 17 pages

@@ -14,7 +14,7 @@
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="auto"
     class="hero-bg-video absolute inset-0 w-full h-full object-cover"
     aria-hidden="true"
   ></video>
@@ -136,8 +136,8 @@
 
   /* 배경 영상 - 투명화 + 블렌드 */
   .hero-bg-video {
-    opacity: 0.22;
-    filter: saturate(0.85) brightness(0.9);
+    opacity: 0.4;
+    filter: saturate(0.9) brightness(0.95);
     z-index: 0;
   }
 
@@ -154,7 +154,7 @@
       padding-bottom: 3rem;
     }
     .hero-bg-video {
-      opacity: 0.18;
+      opacity: 0.28;
     }
   }
 
