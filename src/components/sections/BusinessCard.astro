@@ -1,0 +1,82 @@
+---
+// BusinessCard - 사이트 하단 명함 섹션 (STEP 14)
+// 명함 앞뒤 2장을 나란히 노출. 모바일에서는 세로 스택.
+---
+
+<section
+  id="business-card"
+  class="w-full bg-[var(--color-base)] py-20 md:py-28 border-t border-white/[0.06]"
+>
+  <div class="mx-auto max-w-5xl px-6 md:px-10 lg:px-16">
+    <div class="mb-12 md:mb-16 text-center">
+      <span class="section-label">BUSINESS CARD</span>
+      <h2 class="text-2xl md:text-3xl xl:text-4xl font-display font-bold text-white leading-tight">
+        <span style="color: #D4AF37;">와이씨컴퍼니</span> 명함
+      </h2>
+      <p class="mt-3 text-sm md:text-base" style="color: rgba(255,255,255,0.65);">
+        연락처와 서비스 요약입니다. 이미지를 눌러 크게 보실 수 있습니다.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start justify-items-center">
+      {/* 앞면 */}
+      <figure class="group">
+        <div class="relative overflow-hidden rounded-xl shadow-[0_20px_60px_rgba(212,175,55,0.15)] border border-[#D4AF37]/20 bg-[#0A0A0F] transition-transform duration-500 group-hover:-translate-y-1">
+          <a
+            href="/images/business-card-front.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="명함 앞면 크게 보기"
+          >
+            <img
+              src="/images/business-card-front.png"
+              alt="와이씨컴퍼니 명함 앞면 - 대표이사 손영창"
+              class="block w-full max-w-[280px] md:max-w-[320px] h-auto"
+              loading="lazy"
+            />
+          </a>
+        </div>
+        <figcaption class="mt-4 text-center text-xs md:text-sm" style="color: rgba(255,255,255,0.55);">
+          앞면 · 연락처
+        </figcaption>
+      </figure>
+
+      {/* 뒷면 */}
+      <figure class="group">
+        <div class="relative overflow-hidden rounded-xl shadow-[0_20px_60px_rgba(212,175,55,0.15)] border border-[#D4AF37]/20 bg-[#0A0A0F] transition-transform duration-500 group-hover:-translate-y-1">
+          <a
+            href="/images/business-card-back.png"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="명함 뒷면 크게 보기"
+          >
+            <img
+              src="/images/business-card-back.png"
+              alt="와이씨컴퍼니 명함 뒷면 - AI · SOFTWARE · AUTOMATION · ERP"
+              class="block w-full max-w-[280px] md:max-w-[320px] h-auto"
+              loading="lazy"
+            />
+          </a>
+        </div>
+        <figcaption class="mt-4 text-center text-xs md:text-sm" style="color: rgba(255,255,255,0.55);">
+          뒷면 · 서비스 요약
+        </figcaption>
+      </figure>
+    </div>
+
+    {/* 하단 사업자 정보 */}
+    <div class="mt-16 md:mt-20 pt-8 border-t border-white/[0.06] text-center">
+      <p class="text-sm md:text-base" style="color: rgba(255,255,255,0.72);">
+        <span class="font-bold text-white">와이씨컴퍼니</span>
+        <span class="mx-2" style="color: rgba(255,255,255,0.3);">·</span>
+        대표이사 손영창
+      </p>
+      <p class="mt-2 text-xs md:text-sm" style="color: rgba(255,255,255,0.55);">
+        강원특별자치도 정선군 북평면 북평7길 38-20
+      </p>
+      <p class="mt-2 text-xs md:text-sm" style="color: rgba(255,255,255,0.55);">
+        010-5498-0031 · yc.company12@gmail.com
+      </p>
+    </div>
+  </div>
+</section>

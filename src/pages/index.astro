@@ -1,36 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroBrand from "../components/sections/HeroBrand.astro";
+import ServicesIntro from "../components/sections/ServicesIntro.astro";
 import ImpactNumbers from "../components/sections/ImpactNumbers.astro";
-import HorizontalWorks from "../components/sections/HorizontalWorks.astro";
-import WorksGallery from "../components/sections/WorksGallery.astro";
+import FeaturedWorksGrid from "../components/sections/FeaturedWorksGrid.astro";
 import PlatformsShowcase from "../components/sections/PlatformsShowcase.astro";
-import ReviewsMarquee from "../components/sections/ReviewsMarquee.astro";
+import ReviewsGrid from "../components/sections/ReviewsGrid.astro";
+import ProcessSteps from "../components/sections/ProcessSteps.astro";
+import FAQ from "../components/sections/FAQ.astro";
 import ContactCTA from "../components/sections/ContactCTA.astro";
+import BusinessCard from "../components/sections/BusinessCard.astro";
 ---
+
 <BaseLayout
   title="YC Works — 결과물로 증명하는 소프트웨어 개발"
-  description="15개 검증된 결과물, 5개 자체 플랫폼, 49만 건 처리. 와이씨컴퍼니의 소프트웨어 포트폴리오."
+  description="ERP·POS·쇼핑몰·엑셀 자동화·AI 비서·윈도우 프로그램. 정선에서 직접 개발하는 와이씨컴퍼니. 숨고 5.0점, 후기 17건, 납품 20건 이상."
   activeNav="home"
 >
-  <!-- 섹션 1: Hero Brand -->
   <HeroBrand />
-
-  <!-- 섹션 2: Impact Numbers -->
+  <ServicesIntro />
   <ImpactNumbers />
-
-  <!-- 섹션 3: Horizontal Works (Featured 5개 가로 스크롤) -->
-  <HorizontalWorks />
-
-  <!-- 섹션 4: WorksGallery (전체 15개 프로젝트 하이브리드 Bento 갤러리) -->
-  <WorksGallery />
-
-  <!-- 섹션 5: PlatformsShowcase (자체 플랫폼 5개 마퀴) -->
+  <FeaturedWorksGrid />
   <PlatformsShowcase />
-
-  <!-- 섹션 6: ReviewsMarquee (숨고 리뷰 13건 양방향 마퀴) -->
-  <ReviewsMarquee />
-
-  <!-- 섹션 7: ContactCTA (배경 전환 + 자석 버튼) -->
+  <ReviewsGrid />
+  <ProcessSteps />
+  <FAQ />
   <ContactCTA />
+  <BusinessCard />
 </BaseLayout>

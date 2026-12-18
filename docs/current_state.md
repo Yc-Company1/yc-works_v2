@@ -3,8 +3,17 @@
 > 이 파일은 프로젝트가 지금 어디까지 왔는지 한눈에 보여주는 스냅샷이다.
 > 매 작업 완료 시 최신 상태로 덮어쓴다.
 
-**마지막 업데이트**: 2026-09-29
-**현재 STEP**: STEP 12.1 완료 — 모바일 5가지 핵심 fix (Hero 위치 / WorksGallery Featured / 상세 Hero / Platforms 줄바꿈 / Reviews 카드)
+**마지막 업데이트**: 2026-12-18
+**현재 STEP**: STEP 14.1 완료 — Software 카테고리 금색 통일 + JetBrains Mono 도입 + 섹션 모노 라벨
+
+> STEP 14.1: ① CATEGORY 맵 Software #00D4FF→#D4AF37 (FeaturedWorksGrid / works 리스트 / 상세 [slug]) → 상세 페이지도 금색 통일, ② `@fontsource-variable/jetbrains-mono` 설치 + `--font-mono-tech` 토큰 + `.section-label` 공통 클래스(모노·대문자·금색 좌측 라인), ③ 8개 섹션 상단 모노 라벨(SERVICES/BY THE NUMBERS/WORKS/PLATFORMS/REVIEWS/PROCESS/FAQ/CONTACT/BUSINESS CARD), ④ Hero 뱃지 + ProcessSteps 번호 JetBrains Mono. `npm run build` ✓ 17 pages.
+>
+> STEP 14 Part 1(가독성): global.css 전역 안전망(opacity 최소 밝기 보장 + text-black 금지) + 각 섹션 중요 텍스트 인라인 style 이중 보강(ServicesIntro/FeaturedWorksGrid/PlatformsShowcase/ReviewsGrid/ProcessSteps/FAQ/works 리스트).
+> STEP 14 Part 2(톤): 시안 #00D4FF → 앤틱 골드 #D4AF37, 보라 #9D5CFF → 밝은 골드 #FFD700, 그라디언트 #FFD700→#B8860B. accent-cyan/purple 토큰값만 금색으로 교체(변수명 유지) → Header/MobileMenu/ContactCTA 라벨 자동 반영. 카테고리 색상·별점 노랑·"운영 중" 녹색·본문 흰색은 유지.
+> STEP 14 Part 3(명함): BusinessCard.astro 신규(앞/뒤 2장 + 사업자 정보), index.astro ContactCTA 뒤 배치. `npm run build` ✓ 17 pages.
+>
+> STEP 13 Phase A: 고객사·고객명·금액·과장 표현 제거(익명화), works 재정리(최종 15건=주요 14+묶음 1), 자체 플랫폼 6건(PromptForge 삭제 + 정선잇다·DemandProof 신규), 리뷰 17건(신규 4건 + 농*→파** 익명화).
+> STEP 13 Phase B: Manrope 숫자 폰트 추가 / Header 한글화+카톡 CTA / HeroBrand·ImpactNumbers·PlatformsShowcase·ContactCTA 재작성 / ServicesIntro·FeaturedWorksGrid·ProcessSteps·FAQ 신규 / ReviewsMarquee→ReviewsGrid / /works 전체 리스트 페이지 신규 / HorizontalWorks·WorksGallery 폐기 / 상세 페이지 라벨 전면 한글화. `npm run build` ✓ 17 pages.
 
 ---
 

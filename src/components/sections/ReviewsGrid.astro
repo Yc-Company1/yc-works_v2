@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+
+const allReviews = await getCollection("reviews");
+const sorted = [...allReviews].sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+
+// 리뷰 본문은 마크다운 body (schema에 quote 필드 없음)
+const bodyOf = (review: any) => (review.body ?? "").trim();
+
+// 대표 리뷰: "상위 3%" 포함된 것 (없으면 첫 번째)
+const featured = sorted.find((r) => bodyOf(r).includes("상위 3%")) ?? sorted[0];
+const regular = sorted.filter((r) => r.id !== featured?.id).slice(0, 6);
+---
+
+<section
+  id="reviews-grid"
+  class="w-full bg-[var(--color-base)] py-20 md:py-28 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+    <div class="mb-12 md:mb-16">
+      <span class="section-label">REVIEWS</span>
+      <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-bold text-white leading-tight">
+        함께 일한 분들의 <span style="color: #FFB800;">★ 5.0 후기</span>.
+      </h2>
+      <p class="mt-3 text-base md:text-lg text-white/60">
+        숨고에서 남겨주신 의뢰인들의 이야기입니다. (전체 17건)
+      </p>
+    </div>
+
+    {featured && (
+      <div
+        class="mb-6 md:mb-8 p-8 md:p-10 lg:p-12 rounded-2xl bg-gradient-to-br from-[#12121A] to-[#1A1A26] border border-[#FFB800]/20 border-l-4 border-l-[#FFB800]"
+      >
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-[#FFB800] text-xl">★★★★★</span>
+          <span class="text-sm md:text-base" style="color: rgba(255, 255, 255, 0.6);">{featured.data.category ?? "소프트웨어 개발"}</span>
+        </div>
+        <blockquote class="text-xl md:text-2xl xl:text-3xl font-display font-light text-white leading-relaxed mb-8">
+          "{bodyOf(featured)}"
+        </blockquote>
+        <div class="flex flex-wrap items-center gap-3 text-sm md:text-base" style="color: rgba(255, 255, 255, 0.7);">
+          <span class="font-bold">{featured.data.reviewerFull}</span>
+          {featured.data.verified && (
+            <>
+              <span>·</span>
+              <span>숨고 결제인증</span>
+            </>
+          )}
+          {featured.data.date && (
+            <>
+              <span>·</span>
+              <span>{featured.data.date}</span>
+            </>
+          )}
+        </div>
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      {regular.map((review) => (
+        <div class="p-6 rounded-xl bg-[#12121A] border border-white/[0.06]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-[#FFB800] text-sm">★★★★★</span>
+            <span class="text-xs" style="font-family: var(--font-numeric); color: rgba(255, 255, 255, 0.6);">{(review.data.rating ?? 5).toFixed(1)}</span>
+          </div>
+          <p class="text-sm md:text-base leading-relaxed mb-6 line-clamp-4" style="color: rgba(255, 255, 255, 0.82);">
+            {bodyOf(review)}
+          </p>
+          <div class="flex items-center justify-between text-xs md:text-sm" style="color: rgba(255, 255, 255, 0.6);">
+            <span>{review.data.reviewerFull}</span>
+            {review.data.date && <span>{review.data.date}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 md:mt-12 text-center">
+      <a
+        href="https://open.kakao.com/o/sEe0gGwi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/[0.05] text-white border border-white/[0.12] font-bold hover:bg-white/[0.08] hover:border-[#D4AF37]/40 transition"
+      >
+        비슷한 작업 카톡으로 상담하기
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

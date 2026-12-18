@@ -18,19 +18,15 @@ const { work } = Astro.props;
 const { Content } = await render(work);
 
 const WORK_METRICS: Record<string, { type: "metric" | "highlight"; value: string; label?: string }> = {
-  "tcg-commerce-platform":                    { type: "metric",    value: "43",               label: "zero-downtime migrations"           },
-  "emission-allowance-adjustment-excel-macro": { type: "metric",    value: "49만",             label: "cells auto-processed"               },
-  "openalex-asia-country-check":               { type: "metric",    value: "92,470",           label: "records verified"                   },
-  "integrated-erp-system":                    { type: "highlight", value: "All-in-One",        label: "purchase · sales · inventory · CRM" },
-  "company-ai-assistant-rag":                 { type: "highlight", value: "Document AI",       label: "in-house corpus search"             },
-  "nongshim-event-content-summary":           { type: "highlight", value: "Multi-source",      label: "instagram + homepage sync"          },
-  "construction-band-auto-upload":            { type: "highlight", value: "무인 자동화",          label: "scheduled auto-posting"             },
-  "stock-bridge-32-64bit":                    { type: "highlight", value: "32/64bit",          label: "real-time data bridge"              },
-  "naver-real-estate-telegram-alert":         { type: "highlight", value: "즉시 알림",           label: "real estate · Telegram"             },
+  "tcg-commerce-platform":                     { type: "metric",    value: "43",         label: "무중단 DB 마이그레이션"        },
+  "emission-allowance-adjustment-excel-macro": { type: "metric",    value: "49만",       label: "셀 자동 처리"                 },
+  "integrated-erp-system":                     { type: "highlight", value: "All-in-One", label: "구매 · 영업 · 재고 · 고객"     },
+  "company-ai-assistant-rag":                  { type: "highlight", value: "RAG",        label: "사내 문서 검색"               },
+  "food-company-event-summary":                { type: "highlight", value: "2채널 통합", label: "인스타그램 + 홈페이지"         },
 };
 
 const CATEGORY_ACCENT: Record<string, string> = {
-  "소프트웨어 개발": "#00D4FF",
+  "소프트웨어 개발": "#D4AF37",
   "자동화":         "#00E5A0",
   "웹사이트":       "#9D5CFF",
   "VBA / 매크로":   "#FFB800",
@@ -38,11 +34,11 @@ const CATEGORY_ACCENT: Record<string, string> = {
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
-  "소프트웨어 개발": "Software",
-  "자동화":         "Automation",
-  "웹사이트":       "Websites",
-  "VBA / 매크로":   "VBA & Macros",
-  "기타":           "Others",
+  "소프트웨어 개발": "업무 시스템",
+  "자동화":         "자동화",
+  "웹사이트":       "홈페이지",
+  "VBA / 매크로":   "엑셀 자동화",
+  "기타":           "기타",
 };
 
 const slug = work.id.replace(/\.mdx?$/, "");
@@ -87,13 +83,13 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
       <!-- Back link -->
       <a
-        href="/#works-gallery"
+        href="/works"
         class="inline-flex items-center gap-2 text-sm font-mono text-white/55 hover:text-white/90 transition-colors mb-16 md:mb-20"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
         </svg>
-        Back to Works
+        전체 작업으로
       </a>
 
       <!-- 12-column grid: 좌 7칸 텍스트 + 우 5칸 이미지 -->
@@ -105,7 +101,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
             class="inline-block text-xs font-mono uppercase tracking-[0.22em] mb-7 md:mb-9"
             style={`color: ${accentColor};`}
           >
-            Case Study &middot; {categoryLabel}
+            사례 소개 &middot; {categoryLabel}
           </span>
 
           <h1 class="font-display font-bold text-white leading-[1.04] tracking-tight text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
@@ -158,30 +154,30 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
       <div class="flex flex-wrap gap-x-7 gap-y-3 text-sm font-mono">
         {work.data.client && (
           <div class="flex items-center gap-2.5">
-            <span class="text-white/38 uppercase tracking-wider text-[11px]">Client</span>
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">고객</span>
             <span class="text-white/85">{work.data.client}</span>
           </div>
         )}
         {work.data.year && (
           <div class="flex items-center gap-2.5">
-            <span class="text-white/38 uppercase tracking-wider text-[11px]">Year</span>
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">연도</span>
             <span class="text-white/85">{work.data.year}</span>
           </div>
         )}
         {work.data.duration && (
           <div class="flex items-center gap-2.5">
-            <span class="text-white/38 uppercase tracking-wider text-[11px]">Duration</span>
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">기간</span>
             <span class="text-white/85">{work.data.duration}</span>
           </div>
         )}
         {work.data.role && (
           <div class="flex items-center gap-2.5">
-            <span class="text-white/38 uppercase tracking-wider text-[11px]">Role</span>
+            <span class="text-white/38 uppercase tracking-wider text-[11px]">역할</span>
             <span class="text-white/85">{work.data.role}</span>
           </div>
         )}
         <div class="flex items-center gap-2.5">
-          <span class="text-white/38 uppercase tracking-wider text-[11px]">Category</span>
+          <span class="text-white/38 uppercase tracking-wider text-[11px]">분야</span>
           <span style={`color: ${accentColor};`}>{categoryLabel}</span>
         </div>
         {work.data.featured && (
@@ -190,7 +186,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
               class="px-3 py-1 text-[10px] font-bold rounded uppercase tracking-widest"
               style={`background: ${accentColor}; color: #0A0A0F;`}
             >
-              Featured
+              대표작
             </span>
           </div>
         )}
@@ -206,7 +202,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
           <div class="col-span-12 md:col-span-4">
             <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-              {nextNum()} &mdash; Challenge
+              {nextNum()}. 해결한 문제
             </span>
           </div>
 
@@ -229,7 +225,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
           <div class="col-span-12 md:col-span-4">
             <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-              {nextNum()} &mdash; Approach
+              {nextNum()}. 접근 방식
             </span>
           </div>
 
@@ -252,7 +248,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
           <div class="col-span-12 md:col-span-4">
             <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-              {nextNum()} &mdash; Impact
+              {nextNum()}. 결과
             </span>
           </div>
 
@@ -266,7 +262,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
             {meta && (
               <div class={`${work.data.impact ? "mt-14 pt-14 border-t border-white/[0.07]" : ""}`}>
                 <span class="text-[11px] font-mono uppercase tracking-widest text-white/38 block mb-5">
-                  Key {meta.type === "metric" ? "Metric" : "Highlight"}
+                  핵심 {meta.type === "metric" ? "지표" : "포인트"}
                 </span>
                 <div class="flex flex-col sm:flex-row items-baseline gap-3 sm:gap-7">
                   <span
@@ -301,7 +297,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
           <div class="col-span-12 md:col-span-4 mb-6 md:mb-0">
             <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-              {nextNum()} &mdash; Tech Stack
+              {nextNum()}. 사용한 기술
             </span>
           </div>
 
@@ -326,7 +322,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
       <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
         <div class="mb-12 md:mb-16">
           <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-            {nextNum()} &mdash; Preview
+            {nextNum()}. 결과물 미리보기
           </span>
         </div>
         <div class="space-y-5 md:space-y-7">
@@ -362,7 +358,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
         <div class="grid grid-cols-12 gap-6 md:gap-10 items-start">
           <div class="col-span-12 md:col-span-4">
             <span class="text-xs font-mono uppercase tracking-[0.25em] block" style={`color: ${accentColor};`}>
-              {nextNum()} &mdash; Notes
+              {nextNum()}. 노트
             </span>
           </div>
           <div class="col-span-12 md:col-span-8">
@@ -382,13 +378,13 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
 
         <div class="flex items-end justify-between mb-12 md:mb-16">
           <div>
-            <span class="text-[11px] font-mono uppercase tracking-widest text-white/38">Related</span>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-white/38">관련 작업</span>
             <h2 class="mt-3 text-2xl md:text-3xl xl:text-4xl font-display font-light text-white leading-tight">
-              More in <span style={`color: ${accentColor};`}>{categoryLabel}</span>
+              <span style={`color: ${accentColor};`}>{categoryLabel}</span> 분야의 다른 작업
             </h2>
           </div>
-          <a href="/#works-gallery" class="hidden md:inline-flex items-center gap-1.5 text-sm font-mono text-white/50 hover:text-white/85 transition-colors">
-            View all
+          <a href="/works" class="hidden md:inline-flex items-center gap-1.5 text-sm font-mono text-white/50 hover:text-white/85 transition-colors">
+            전체 보기
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17L17 7M17 7H8M17 7V16"/>
             </svg>
@@ -412,7 +408,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
                   {related.data.title}
                 </h3>
                 <div class="mt-7 flex items-center gap-1.5 text-xs font-mono text-white/42 group-hover:text-white/75 transition-colors">
-                  Read case study
+                  사례 보기
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M7 17L17 7M17 7H8M17 7V16"/>
                   </svg>
@@ -430,10 +426,10 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
   <section class="w-full bg-[var(--color-base)] py-24 md:py-36">
     <div class="mx-auto max-w-3xl px-6 md:px-10 text-center">
       <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-light text-white leading-tight">
-        Interested in <span style={`color: ${accentColor};`}>similar work</span>?
+        <span style={`color: ${accentColor};`}>비슷한 작업</span>, 상담해보세요.
       </h2>
-      <p class="mt-5 text-base md:text-lg text-white/52 font-mono">
-        Get in touch — or explore more projects.
+      <p class="mt-5 text-base md:text-lg text-white/52">
+        카톡으로 지금 쓰는 자료를 보내주시면 24시간 안에 답변드립니다.
       </p>
       <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
         <a
@@ -441,14 +437,14 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
           class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-bold text-[#0A0A0F] text-sm md:text-base transition-all hover:scale-[1.03] hover:brightness-110"
           style={`background: ${accentColor};`}
         >
-          Contact Me
+          카톡 상담
         </a>
         <a
-          href="/#works-gallery"
+          href="/works"
           class="inline-flex items-center justify-center px-8 py-4 rounded-xl font-bold text-white text-sm md:text-base border border-white/18 hover:border-white/38 hover:bg-white/[0.04] transition-all"
           style="color: #FFFFFF !important;"
         >
-          View All Works
+          전체 작업 보기
         </a>
       </div>
     </div>
@@ -520,7 +516,7 @@ const nextNum = () => String(++sectionNum).padStart(2, "0");
   .work-prose :global(a)  { color: var(--color-accent-cyan); text-underline-offset: 3px; }
   .work-prose :global(code) {
     color: var(--color-accent-cyan);
-    background: rgba(0, 212, 255, 0.1);
+    background: rgba(212, 175, 55, 0.12);
     padding: 0.15rem 0.45rem;
     border-radius: 0.25rem;
     font-size: 0.875em;

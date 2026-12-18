@@ -1,0 +1,105 @@
+---
+const services = [
+  {
+    icon: "🏢",
+    title: "ERP · POS 업무 시스템",
+    desc: "구매·영업·재고·고객 관리를 한 화면으로 묶어 드립니다.",
+    scope: "업무 영역 2~5개",
+    duration: "3~6주",
+  },
+  {
+    icon: "🛒",
+    title: "쇼핑몰·홈페이지",
+    desc: "결제·배송·상품 관리를 갖춘 사이트를 만들어 드립니다.",
+    scope: "상품 판매 기본형",
+    duration: "3~6주",
+  },
+  {
+    icon: "⚡",
+    title: "엑셀·업무 자동화",
+    desc: "여러 파일을 모아 보고서 한 장으로 만들거나 반복 입력을 없앱니다.",
+    scope: "정해진 서식 1종",
+    duration: "3~7일",
+  },
+  {
+    icon: "🧠",
+    title: "AI·데이터 분석",
+    desc: "사내 문서 검색, 이상 신호 탐지, 데이터 요약을 자동으로 처리합니다.",
+    scope: "단일 업무 범위",
+    duration: "2~4주",
+  },
+  {
+    icon: "💻",
+    title: "윈도우 프로그램",
+    desc: "매장·현장에서 인터넷 없이 쓸 수 있는 설치형 프로그램을 만듭니다.",
+    scope: "단일 업무 도구",
+    duration: "1~3주",
+  },
+  {
+    icon: "🌐",
+    title: "지역 검색 홈페이지",
+    desc: "지역·업종에 맞춰 검색이 잘 되게 설계한 홈페이지입니다.",
+    scope: "안내 페이지 다수",
+    duration: "2~3주",
+  },
+];
+---
+
+<section
+  id="services-intro"
+  class="w-full bg-[var(--color-surface)] py-20 md:py-28 lg:py-32 border-y border-white/[0.06]"
+>
+  <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+    <div class="mb-12 md:mb-16">
+      <span class="section-label">SERVICES</span>
+      <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-bold text-white leading-tight">
+        이런 걸 <span style="color: #D4AF37;">만들어 드립니다</span>.
+      </h2>
+      <p class="mt-3 text-base md:text-lg text-white/60">
+        지금 손이 가장 많이 가는 일을 찾아보세요.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      {services.map((svc) => (
+        <div class="group relative p-6 md:p-7 rounded-2xl bg-[#12121A] border border-white/[0.06] hover:border-[#D4AF37]/40 transition-all">
+          <div class="flex items-start gap-3 mb-3">
+            <span class="text-2xl md:text-3xl" aria-hidden="true">{svc.icon}</span>
+            <h3 class="flex-1 text-lg md:text-xl font-bold text-white leading-tight">
+              {svc.title}
+            </h3>
+          </div>
+          <p
+            class="text-sm md:text-base leading-relaxed mb-6"
+            style="color: rgba(255, 255, 255, 0.72);"
+          >
+            {svc.desc}
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+            <span class="text-xs md:text-sm" style="color: rgba(255, 255, 255, 0.65);">{svc.scope}</span>
+            <span
+              class="text-sm md:text-base font-bold text-[#D4AF37]"
+              style="font-family: var(--font-numeric);"
+            >
+              {svc.duration}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="text-xs md:text-sm" style="color: rgba(255, 255, 255, 0.55);">
+        ⓘ 표기된 기간은 예시입니다. 기능과 자료를 확인한 뒤 일정은 합의합니다.
+      </p>
+      <a
+        href="https://open.kakao.com/o/sEe0gGwi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm md:text-base font-bold text-[#D4AF37] hover:text-white transition"
+      >
+        내 업무로 상담하기 →
+      </a>
+    </div>
+  </div>
+</section>

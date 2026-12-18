@@ -483,3 +483,45 @@ git push -u origin main
 - OG 이미지 자동 생성 (Satori)
 - Sitemap.xml, robots.txt
 - 다국어 지원 (한/영)
+
+---
+
+## STEP 13: 전면 리디자인 (데이터 익명화 + 컴포넌트 재작성) ✅
+
+- [x] Phase A — 데이터 재정리/익명화 (works 15 / platforms 6 / reviews 17, 농심·TCGdo·육** 등 제거)
+- [x] Phase B — 컴포넌트/페이지 전면 재작성 + 한글화 (Manrope / Header / Hero / Services / Impact / Featured / Platforms / Reviews / Process / FAQ / /works / 상세 라벨), `npm run build` ✓ 17 pages
+
+**남은 확인 (형님)**: 로컬 `npm run dev` 수동 체크리스트 → git add/commit/push → Vercel/Cloudflare 재배포
+**형님 결정 대기**: ① ProcessSteps에 대표 실명("손영창") 노출 여부 ② review-11 `육**`(커머스 후기) 유지/삭제/재마스킹
+
+---
+
+## STEP 14: 가독성 수정 + 금색 톤 전환 + 명함 섹션 ✅
+
+- [x] 사전 확인: `public/images/business-card-{front,back}.png` 2장 존재(Test-Path True)
+- [x] Part 1 — `global.css` 전역 가독성 안전망(opacity 최소 밝기 + text-black 금지 + .cta-primary 예외)
+- [x] Part 1 — 각 섹션 핵심 텍스트 인라인 style 이중 보강(Services/Featured/Platforms/Reviews/Process/FAQ/works)
+- [x] Part 2 — accent-cyan/purple 토큰값 금색 교체 + :root 금색 토큰 신규
+- [x] Part 2 — 전 섹션 시안 #00D4FF→#D4AF37 / 보라 #9D5CFF→#FFD700 / 그라디언트 #FFD700→#B8860B
+- [x] Part 2 — 카테고리 색상·별점 노랑·운영중 녹색·본문 흰색 유지
+- [x] Part 3 — `BusinessCard.astro` 신규 + `index.astro` ContactCTA 뒤 배치
+- [x] `npm run build` ✓ 17 pages, 에러 0건
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: 전 섹션 텍스트 가독성 확보 + 금색 톤 통일(시안/보라 소멸, 카테고리 색 제외) + 명함 섹션 노출. ✅
+**남은 확인 (형님)**: 로컬 `npm run dev` 수동 체크리스트(가독성/금색/명함) → git add/commit/push → 재배포
+
+---
+
+## STEP 14.1: Software 금색 통일 + JetBrains Mono + 섹션 라벨 ✅
+
+- [x] Software 카테고리 색 #00D4FF → #D4AF37 (FeaturedWorksGrid / works/index / works/[slug])
+- [x] `@fontsource-variable/jetbrains-mono` 설치 + global.css @import
+- [x] global.css `--font-mono-tech` 토큰 + `.section-label` 공통 클래스(모노·대문자·금색 좌측 라인)
+- [x] 8개 섹션 상단 모노 라벨(SERVICES/BY THE NUMBERS/WORKS/PLATFORMS/REVIEWS/PROCESS/FAQ/CONTACT/BUSINESS CARD)
+- [x] HeroBrand 뱃지 + ProcessSteps 번호 JetBrains Mono 적용 (ImpactNumbers 큰 숫자는 Manrope 유지)
+- [x] `npm run build` ✓ 17 pages, 에러 0건
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: 상세 페이지 Software 라벨 금색 + 전 섹션 모노 라벨 + 명함 뒷면 톤 통일감. ✅
+**남은 확인 (형님)**: 로컬 `npm run dev` 수동 체크 → git add/commit/push → 재배포

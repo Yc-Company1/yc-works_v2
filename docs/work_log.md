@@ -1101,3 +1101,75 @@ CARD_WATERMARKS 업데이트:
    ```
 3. vercel.com → Continue with GitHub → Import yc-works → Deploy
 4. 배포 URL 확인 → 실제 URL이 yc-works.vercel.app과 다르면 astro.config.mjs + robots.txt 수정 후 재push
+
+---
+
+## [2026-12-18] STEP 13 Phase A: 데이터 재정리 + 익명화
+
+### 무엇 / 왜
+인수인계서 지침(고객사·고객명·금액·수익률·과장 표현 금지)에 맞춰 콘텐츠를 전면 정리. 수주용 신뢰도 확보 + 개인정보/영업비밀 노출 제거 목적.
+
+- works 삭제 3: `naver-real-estate-telegram-alert`, `fox-alba-jump-automation`, `nongshim-event-content-summary`(→ 파일명 변경)
+- works 수정 5(익명화·카피 재작성, client 필드 전부 제거): `tcg-commerce-platform`(TCGdo·금액 제거), `integrated-erp-system`, `nongshim-event-content-summary`→`food-company-event-summary`(농심 완전 삭제), `company-ai-assistant-rag`, `emission-allowance-adjustment-excel-macro`
+- works 신규 9 + 묶음 1(`other-small-works`): nz-souvenir-pos / construction-site-erp / restaurant-cost-webapp / education-player / local-seo-sewer / sensor-anomaly-detection / futures-signal-system / gallery-eboard-pdf / construction-document-automation
+- platforms: `promptforge` 삭제, `jeongseon-itda`·`demandproof` 신규 → 총 6건, order 재정렬, 해주께/AutomateHub/PortPick/Code Battle 카피 교체
+- reviews: 신규 4건(review-14~17, 이·차·원·메), review-12 `농*(인증)`→`파**` 익명화(프롬프트 6-E와 본문 중복이라 신규 대신 업데이트) → 총 17건
+- 검증: `농심`/`농*`/`NONGSHIM`/`TCGdo` grep 0건, `npm run build` ✓
+
+## [2026-12-18] STEP 13 Phase B: 컴포넌트/페이지 전면 재작성
+
+### 무엇 / 왜
+타깃을 "비개발자 사장님"으로 재설정. 전면 한글화 + 서비스/견적감/프로세스/FAQ를 추가해 수주 전환을 높이기 위함.
+
+- 개별 8건 works 삭제(묶음 카드로 집중): openalex/stock-bridge/logistics/expense/homepage/band/thesis/vba-shape → works 최종 15건
+- `@fontsource-variable/manrope` 추가(숫자 전용 `--font-numeric`), global.css에 라벨 톤 + line-clamp 유틸 추가
+- Header 한글화(서비스/대표 작업/고객 후기/자주 묻는 질문) + 데스크톱·모바일 카톡 CTA
+- 재작성: HeroBrand(사장님 카피 + 우측 영상), ImpactNumbers(정적 4칸: 20+/5.0/6/4년), PlatformsShowcase(정적 그리드), ContactCTA(한글화·응답뱃지 삭제·전화번호 추가), ReviewsMarquee→ReviewsGrid(대표 후기+그리드, body 기반)
+- 신규: ServicesIntro(6개), FeaturedWorksGrid(대표 6선), ProcessSteps(6단계), FAQ(6개), `/works` 전체 리스트 페이지
+- 폐기: HorizontalWorks.astro, WorksGallery.astro (CARD_METRICS 위치 어긋남 문제 자동 해소)
+- 상세 페이지 `[slug].astro` 라벨 전면 한글화 + 깨진 `/#works-gallery` 링크 → `/works`, WORK_METRICS 정리(nongshim 키→food-company, 삭제 작업 키 제거)
+- index.astro 재조립: Hero → Services → Impact → Featured → Platforms → Reviews → Process → FAQ → Contact
+- 검증: `npm run build` ✓ 17 pages (홈 1 + /works 1 + 상세 15)
+
+## [2026-12-18] STEP 14: 가독성 수정 + 금색 톤 전환 + 명함 섹션
+
+### 무엇 / 왜
+명함 디자인(검정+금색+흰색)과 사이트 톤을 통일하고, 다크 배경에서 검정으로 보이던 "안 보이는 텍스트" 문제를 전수 해결. 명함 2장을 신뢰 지표로 하단에 노출.
+
+**Part 1 — 가독성**
+- `global.css` 맨 아래 전역 안전망 추가: `section` 기본 color 보장, `text-white/40~10` → 0.55, `text-white/50~60` → 0.72, `text-white/70~80` → 0.82(!important), `.text-black` 다크 배경 금지, `.cta-primary` 예외(금색 배경 위 검정 글씨)
+- 각 섹션 핵심 텍스트에 인라인 `style="color: rgba(255,255,255,0.xx)"` 이중 보강: ServicesIntro(desc 0.72/scope 0.65/주의문 0.55), FeaturedWorksGrid(desc 0.72), PlatformsShowcase(displayUrl 0.55/desc 0.72), ReviewsGrid(카테고리 0.6/메타 0.7/본문 0.82/평점 0.6), ProcessSteps(desc 0.72), FAQ(답변 0.78), works/index(요약 0.72)
+
+**Part 2 — 금색 톤 전환**
+- `global.css` @theme: `--color-accent-cyan` 값 #00D4FF→#D4AF37, `--color-accent-purple` 값 #9D5CFF→#FFD700 (변수명 유지 → Header 로고/activeNav·MobileMenu active·ContactCTA 섹션라벨·works-prose 링크 자동 금색화)
+- `:root` 금색 토큰 신규: --color-gold-light/gold/gold-dark + --gradient-gold
+- HeroBrand: 그라디언트 #FFD700→#B8860B, pulse dot/CTA 버튼/글로우 전부 골드 rgba
+- ServicesIntro·ImpactNumbers·FeaturedWorksGrid·PlatformsShowcase·ProcessSteps·FAQ·works/index: 강조어·border hover·숫자·링크 hover 전부 #D4AF37
+- ReviewsGrid: 대표 후기 노랑(#FFB800) 유지, "상담하기" 버튼 hover border 금색
+- ContactCTA: 배경 글로우·.cta-glow-main·.cta-gradient-text·.magnetic-btn-kakao(배경/shadow/hover/focus) 전부 골드
+- Header·MobileMenu: 카톡 버튼 bg #D4AF37 + `.cta-primary` 클래스
+- works/[slug].astro: work-prose code 배경 rgba(0,212,255)→rgba(212,175,55)
+- **유지**: CATEGORY_COLOR 맵(소프트웨어 #00D4FF 등 프로젝트 구분용), 별점 #FFB800, "운영 중" 뱃지 #00E5A0, 본문 흰색
+
+**Part 3 — 명함 섹션**
+- `BusinessCard.astro` 신규: 앞/뒤 이미지 2장(클릭 시 원본 새 탭), figcaption, 하단 사업자 정보(상호·대표·주소·연락처)
+- `index.astro`: import + ContactCTA 뒤 `<BusinessCard />` 배치
+- `public/images/business-card-{front,back}.png` 2장 확인 완료(Test-Path True)
+
+- 검증: 잔여 #00D4FF/#9D5CFF grep → CATEGORY_COLOR 맵·fallback만 남음(의도된 유지), `npm run build` ✓ 17 pages, 에러 0건
+
+## [2026-12-18] STEP 14.1: Software 금색 통일 + JetBrains Mono + 섹션 라벨
+
+### 무엇 / 왜
+명함 뒷면("AI · SOFTWARE · AUTOMATION · ERP")의 각진 모노 톤과 통일해 개발자 신뢰감을 높이고, STEP 14에서 유보했던 Software 카테고리 시안을 금색으로 마저 통일.
+
+- Software 카테고리 색 #00D4FF → #D4AF37 (3곳: FeaturedWorksGrid CATEGORY_COLOR / works/index CATEGORY_COLOR / works/[slug] CATEGORY_ACCENT) → 상세 페이지 Hero 글로우·섹션 번호·Key Metric·스택 태그·CTA 버튼 전부 금색화. 나머지 카테고리(자동화/웹사이트/VBA/기타) 유지
+- `@fontsource-variable/jetbrains-mono` 설치, global.css @import 추가
+- global.css :root에 `--font-mono-tech` 토큰(JetBrains Mono 우선) 추가
+- global.css `.section-label` 공통 클래스 신규: 모노·0.25em letter-spacing·대문자·흰색 0.5 + `::before` 금색 24px 좌측 라인
+- 8개 섹션 h2 위에 모노 라벨 삽입: ServicesIntro(SERVICES) / ImpactNumbers(BY THE NUMBERS) / FeaturedWorksGrid(WORKS) / PlatformsShowcase(PLATFORMS) / ReviewsGrid(REVIEWS) / ProcessSteps(PROCESS) / FAQ(FAQ) / BusinessCard(BUSINESS CARD)
+- ContactCTA: 기존 "[ 007 ] 연락" 라벨 → `.section-label` CONTACT로 교체(헤딩 "어떤 일이 번거로우세요?"는 이미 금색 그라디언트라 유지)
+- HeroBrand 상단 뱃지 텍스트 → `--font-mono-tech`
+- ProcessSteps 단계 번호(01~06) 폰트 `--font-numeric` → `--font-mono-tech` (각진 코드 느낌)
+- ImpactNumbers 큰 숫자(20+/5.0/6/4)는 Manrope 유지(안정·신뢰 톤)
+- 검증: `npm run build` ✓ 17 pages, 에러 0건

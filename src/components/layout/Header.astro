@@ -7,10 +7,10 @@ interface Props {
 const { activeNav } = Astro.props;
 
 const navItems = [
-  { key: "home", label: "Home", href: "/" },
-  { key: "works", label: "Works", href: "/#works-gallery" },
-  { key: "platforms", label: "Platforms", href: "/#platforms-showcase" },
-  { key: "contact", label: "Contact", href: "/#contact-cta" },
+  { key: "services", label: "서비스", href: "/#services-intro" },
+  { key: "works", label: "대표 작업", href: "/#featured-works" },
+  { key: "reviews", label: "고객 후기", href: "/#reviews-grid" },
+  { key: "faq", label: "자주 묻는 질문", href: "/#faq" },
 ];
 ---
 <header
@@ -28,29 +28,42 @@ const navItems = [
       YC Works
     </a>
 
-    <!-- Desktop Nav -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="주요 내비게이션">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            "text-sm font-medium transition-colors relative",
-            activeNav === item.key
-              ? "text-[var(--color-accent-cyan)]"
-              : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
-          ]}
-          aria-current={activeNav === item.key ? "page" : undefined}
-        >
-          {item.label}
-          {activeNav === item.key && (
-            <span
-              class="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--color-accent-cyan)] rounded-full"
-              aria-hidden="true"
-            />
-          )}
-        </a>
-      ))}
-    </nav>
+    <!-- Desktop Nav + 카톡 CTA (우측 그룹) -->
+    <div class="hidden md:flex items-center gap-6">
+      <nav class="flex items-center gap-8" aria-label="주요 내비게이션">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "text-sm font-medium transition-colors relative",
+              activeNav === item.key
+                ? "text-[var(--color-accent-cyan)]"
+                : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+            ]}
+            aria-current={activeNav === item.key ? "page" : undefined}
+          >
+            {item.label}
+            {activeNav === item.key && (
+              <span
+                class="absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--color-accent-cyan)] rounded-full"
+                aria-hidden="true"
+              />
+            )}
+          </a>
+        ))}
+      </nav>
+      <a
+        href="https://open.kakao.com/o/sEe0gGwi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0A0A0F] font-bold text-sm hover:scale-[1.02] transition"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.5 2 11c0 2.87 1.83 5.4 4.6 6.86-.2.7-.7 2.5-.8 2.9-.13.5.18.5.38.36.15-.1 2.4-1.63 3.37-2.29.83.12 1.6.19 2.45.19 5.52 0 10-3.5 10-8s-4.48-8-10-8z"/>
+        </svg>
+        카톡 상담
+      </a>
+    </div>
 
     <!-- Mobile Hamburger (React 아일랜드) -->
     <div class="md:hidden">

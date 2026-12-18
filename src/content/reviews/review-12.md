@@ -1,6 +1,6 @@
 ---
-reviewerInitial: "농"
-reviewerFull: "농* (인증)"
+reviewerInitial: "파"
+reviewerFull: "파**"
 verified: true
 date: "6일 전"
 rating: 5
@@ -9,6 +9,8 @@ tags:
   - "A/S를 잘해줘요"
   - "결과물 완성도가 높아요"
   - "응답이 빨라요"
+  - "작업 속도가 빨라요"
+  - "진행 현황을 수시로 공유해요"
 order: 12
 featured: true
 ---

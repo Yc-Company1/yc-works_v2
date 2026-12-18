@@ -3,6 +3,8 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/quicksand";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
 
 @import "tailwindcss";
 
@@ -18,14 +20,15 @@
   --color-text-secondary: #A0A0B8;
   --color-text-muted: #6B6B85;
 
-  /* 액센트 (Cyber Neon) */
-  --color-accent-cyan: #00D4FF;
-  --color-accent-purple: #9D5CFF;
+  /* 액센트 (STEP 14: 앤틱 골드 톤) — 기존 변수명 유지, 값만 금색으로 */
+  --color-accent-cyan: #D4AF37;
+  --color-accent-purple: #FFD700;
 
   /* 폰트 */
   --font-sans: "Geist Variable", "Pretendard Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", "Pretendard Variable", ui-monospace, monospace;
   --font-display: "Space Grotesk Variable", "Pretendard Variable", system-ui, sans-serif;
+  --font-numeric: "Manrope Variable", "Pretendard Variable", system-ui, sans-serif;
 
   /* 브레이크포인트 커스텀 */
   --breakpoint-3xl: 1920px;
@@ -92,4 +95,121 @@ html {
   [class*="marquee"] {
     overflow: hidden !important;
   }
+}
+
+/* ========== STEP 13 Phase B: 라벨 톤 + 숫자 폰트 ========== */
+h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.numeric,
+[style*="font-numeric"] {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========== STEP 14 Part 2: 금색 톤 토큰 ========== */
+:root {
+  --color-gold-light: #FFD700;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #B8860B;
+  --gradient-gold: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+
+  /* STEP 14.1: 개발자 신뢰 톤 모노스페이스 */
+  --font-mono-tech: "JetBrains Mono Variable", "JetBrains Mono", "Geist Mono Variable", ui-monospace, monospace;
+}
+
+/* ========== STEP 14.1: 섹션 상단 모노스페이스 라벨 ========== */
+.section-label {
+  font-family: var(--font-mono-tech);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.6);
+}
+
+@media (min-width: 768px) {
+  .section-label {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ========== STEP 14 Part 1: 가독성 안전망 ========== */
+/* 다크 배경에서 검정으로 보이는 텍스트 문제 해결 */
+/* Astro scoped style 충돌로 Tailwind opacity가 안 먹는 경우 대비 */
+
+/* 카드·섹션 내 텍스트 최소 밝기 보장 */
+section p,
+section h1, section h2, section h3, section h4,
+section span, section a, section li,
+section blockquote, section cite,
+section details, section summary,
+section .card, section .work-card, section .review-card, section .platform-card,
+section .related-card {
+  color: inherit;
+}
+
+section {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 매우 낮은 opacity(40 이하)는 55% 이상 보장 */
+[class*="text-white/40"],
+[class*="text-white/30"],
+[class*="text-white/20"],
+[class*="text-white/10"] {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* 중간 opacity(50~60)는 72% 이상 보장 */
+[class*="text-white/50"],
+[class*="text-white/60"] {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* 높은 opacity(70~80)는 그대로 */
+[class*="text-white/70"],
+[class*="text-white/80"] {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* text-black 완전 금지 (다크 배경 사이트) */
+.bg-\[\#0A0A0F\] .text-black,
+.bg-\[\#12121A\] .text-black,
+.bg-\[\#1A1A26\] .text-black,
+section .text-black,
+section [class*="text-black"] {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 예외: CTA 버튼 (금색 배경 위 검정 글씨) */
+.cta-primary,
+button.cta-primary,
+a.cta-primary {
+  color: #0A0A0F !important;
 }

@@ -110,7 +110,19 @@ export default function MobileMenu({ navItems, activeNav }: Props) {
           </nav>
 
           <div className="mt-auto pt-6 border-t border-[var(--color-border)]">
-            <p className="text-xs text-[var(--color-text-muted)] font-mono">
+            <a
+              href="https://open.kakao.com/o/sEe0gGwi"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="cta-primary flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl bg-[#D4AF37] text-[#0A0A0F] font-bold text-base hover:brightness-105 transition"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 3C6.48 3 2 6.5 2 11c0 2.87 1.83 5.4 4.6 6.86-.2.7-.7 2.5-.8 2.9-.13.5.18.5.38.36.15-.1 2.4-1.63 3.37-2.29.83.12 1.6.19 2.45.19 5.52 0 10-3.5 10-8s-4.48-8-10-8z" />
+              </svg>
+              카톡으로 상담하기
+            </a>
+            <p className="mt-5 text-xs text-[var(--color-text-muted)] font-mono">
               결과물로 증명하는<br />소프트웨어 개발
             </p>
           </div>

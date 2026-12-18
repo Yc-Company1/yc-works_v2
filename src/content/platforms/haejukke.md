@@ -4,8 +4,8 @@ url: "https://www.haejukke.kr"
 displayUrl: "haejukke.kr"
 status: "운영 중"
 category: "매칭 플랫폼"
-tagline: "의뢰자와 전문가를 연결하는 종합 매칭 플랫폼"
-description: "웹개발, 디자인, 마케팅, 이사, 과외 등 8개 카테고리를 지원합니다. 무료 견적 비교와 에스크로 보호로 안심 거래를 제공합니다."
+tagline: "누가 좀 해줬으면? 우리가 해주께."
+description: "필요한 일을 올리면 여러 전문가의 견적을 받아 비교하는 매칭 서비스."
 features:
   - "8개 카테고리"
   - "무료 견적 비교"
@@ -15,5 +15,5 @@ stack:
   - "Supabase"
   - "TypeScript"
   - "Tailwind"
-order: 1
+order: 2
 ---

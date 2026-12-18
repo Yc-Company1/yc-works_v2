@@ -1,0 +1,125 @@
+---
+import { getCollection } from "astro:content";
+
+const featuredSlugs = [
+  "tcg-commerce-platform",
+  "construction-site-erp",
+  "nz-souvenir-pos",
+  "food-company-event-summary",
+  "company-ai-assistant-rag",
+  "emission-allowance-adjustment-excel-macro",
+];
+
+const SHORT_DESC: Record<string, string> = {
+  "tcg-commerce-platform": "카드팩 주문부터 라이브 개봉·배송 조회까지 연결합니다.",
+  "construction-site-erp": "현장별 회계·자재 매입·세금계산서를 한곳에서 처리합니다.",
+  "nz-souvenir-pos": "상품 3,000개와 PC 3대 재고 공유를 담은 매장 프로그램입니다.",
+  "food-company-event-summary": "홈페이지와 인스타그램 이벤트를 한곳에 모아 요약합니다.",
+  "company-ai-assistant-rag": "직원이 평소 말로 묻고 근거 문서와 함께 답을 받습니다.",
+  "emission-allowance-adjustment-excel-macro": "신청서 최대 600개를 버튼 한 번으로 모읍니다.",
+};
+
+const CATEGORY_KR: Record<string, string> = {
+  "소프트웨어 개발": "업무 시스템",
+  "자동화": "자동화",
+  "웹사이트": "홈페이지",
+  "VBA / 매크로": "엑셀 자동화",
+  "기타": "기타",
+};
+
+const CATEGORY_COLOR: Record<string, string> = {
+  "소프트웨어 개발": "#D4AF37",
+  "자동화": "#00E5A0",
+  "웹사이트": "#9D5CFF",
+  "VBA / 매크로": "#FFB800",
+  "기타": "#FF5C9D",
+};
+
+const allWorks = await getCollection("works");
+const featured = featuredSlugs
+  .map((slug) => allWorks.find((w) => w.id.replace(/\.mdx?$/, "") === slug))
+  .filter(Boolean);
+---
+
+<section
+  id="featured-works"
+  class="w-full bg-[var(--color-base)] py-20 md:py-28 lg:py-32"
+>
+  <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
+    <div class="mb-12 md:mb-16">
+      <span class="section-label">WORKS</span>
+      <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-bold text-white leading-tight">
+        실제로 이렇게 <span style="color: #D4AF37;">바뀌었습니다</span>.
+      </h2>
+      <p class="mt-3 text-base md:text-lg text-white/60">
+        어떤 일을 맡기면 어떤 결과를 받는지, 여섯 가지 작업으로 확인하세요.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      {featured.map((work) => {
+        const slug = work!.id.replace(/\.mdx?$/, "");
+        const desc = SHORT_DESC[slug] ?? work!.data.summary;
+        const categoryLabel = CATEGORY_KR[work!.data.category] ?? work!.data.category;
+        const categoryColor = CATEGORY_COLOR[work!.data.category] ?? "#00D4FF";
+        const thumbnail = work!.data.thumbnail;
+
+        return (
+          <a
+            href={`/works/${slug}`}
+            class="group relative block p-6 md:p-7 rounded-2xl bg-[#12121A] border border-white/[0.06] hover:border-[#D4AF37]/40 hover:bg-[#1A1A26] transition-all overflow-hidden"
+          >
+            <div
+              class="relative aspect-[16/9] rounded-xl mb-5 overflow-hidden"
+              style={`background: linear-gradient(135deg, #1A1A26 0%, ${categoryColor}15 100%);`}
+            >
+              {thumbnail ? (
+                <img src={thumbnail} alt={work!.data.title} class="w-full h-full object-cover" loading="lazy" />
+              ) : (
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="text-sm md:text-base text-white/40 uppercase tracking-wider">
+                    {categoryLabel}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <span class="text-xs md:text-sm mb-2 block" style={`color: ${categoryColor};`}>
+              {categoryLabel}
+            </span>
+
+            <h3 class="text-lg md:text-xl font-bold text-white leading-tight mb-2">
+              {work!.data.title}
+            </h3>
+
+            <p
+              class="text-sm md:text-base leading-relaxed mb-4"
+              style="color: rgba(255, 255, 255, 0.72);"
+            >
+              {desc}
+            </p>
+
+            <div class="flex items-center gap-2 text-sm text-white/50 group-hover:text-[#D4AF37] transition">
+              자세히 보기
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div class="mt-10 md:mt-12 text-center">
+      <a
+        href="/works"
+        class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/[0.05] text-white border border-white/[0.12] font-bold hover:bg-white/[0.08] hover:border-[#D4AF37]/40 transition"
+      >
+        전체 작업 보기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

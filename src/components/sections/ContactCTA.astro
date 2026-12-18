@@ -24,9 +24,9 @@ const TEXTS = {
   },
   ko: {
     sectionLabel: "[ 007 ] 연락",
-    headline: "다음 프로젝트",
-    headlineHighlight: "같이 만들어봐요.",
-    subtext: "생각하고 계신 프로젝트가 있다면, 함께 만들 준비가 되어 있습니다.",
+    headline: "어떤 일이",
+    headlineHighlight: "번거로우세요?",
+    subtext: "지금 쓰는 엑셀이나 화면을 보내주세요. 24시간 안에 대표가 직접 답변드립니다.",
     responseTime: "빠른 응답 · 평균 2시간",
     kakaoLabel: "카톡 오픈채팅",
     kakaoSubtext: "익명 상담 가능",
@@ -35,7 +35,7 @@ const TEXTS = {
   },
 };
 
-const t = TEXTS.en;
+const t = TEXTS.ko;
 ---
 
 <section
@@ -53,16 +53,16 @@ const t = TEXTS.en;
     <!-- 중앙 시안 발광 (pulse 애니메이션 대상) -->
     <div class="cta-glow-main"></div>
 
-    <!-- 보조 보라 발광 (우상단) -->
+    <!-- 보조 밝은 금 발광 (우상단) -->
     <div
       class="absolute opacity-50"
-      style="width:700px;height:700px;right:0;top:0;transform:translate(30%,-30%);background:radial-gradient(circle,rgba(157,92,255,0.3) 0%,rgba(157,92,255,0) 60%);filter:blur(50px);"
+      style="width:700px;height:700px;right:0;top:0;transform:translate(30%,-30%);background:radial-gradient(circle,rgba(255,215,0,0.22) 0%,rgba(255,215,0,0) 60%);filter:blur(50px);"
     ></div>
 
-    <!-- 보조 시안 발광 (좌하단) -->
+    <!-- 보조 앤틱 골드 발광 (좌하단) -->
     <div
       class="absolute opacity-50"
-      style="width:700px;height:700px;left:0;bottom:0;transform:translate(-30%,30%);background:radial-gradient(circle,rgba(0,212,255,0.25) 0%,rgba(0,212,255,0) 60%);filter:blur(50px);"
+      style="width:700px;height:700px;left:0;bottom:0;transform:translate(-30%,30%);background:radial-gradient(circle,rgba(212,175,55,0.25) 0%,rgba(212,175,55,0) 60%);filter:blur(50px);"
     ></div>
 
     <!-- 미묘한 그리드 -->
@@ -77,12 +77,7 @@ const t = TEXTS.en;
     <div class="flex flex-col items-center text-center gap-8 md:gap-10">
 
       <!-- 섹션 라벨 -->
-      <span
-        class="text-xs font-mono uppercase tracking-widest text-[var(--color-accent-cyan)]"
-        data-i18n-key="sectionLabel"
-      >
-        {t.sectionLabel}
-      </span>
+      <span class="section-label" data-i18n-key="sectionLabel">CONTACT</span>
 
       <!-- 초대형 헤드라인 -->
       <h2 class="font-display leading-[0.92] tracking-tight text-white max-w-5xl xl:max-w-none">
@@ -107,17 +102,6 @@ const t = TEXTS.en;
       >
         {t.subtext}
       </p>
-
-      <!-- 응답 시간 뱃지 -->
-      <div class="flex items-center gap-2.5 -mt-2">
-        <span class="response-dot" aria-hidden="true"></span>
-        <span
-          class="text-sm font-mono text-white/55"
-          data-i18n-key="responseTime"
-        >
-          {t.responseTime}
-        </span>
-      </div>
 
       <!-- ===== CTA 버튼 영역 ===== -->
       <div class="flex flex-col sm:flex-row gap-4 md:gap-5 mt-6 md:mt-10 w-full max-w-lg md:max-w-2xl">
@@ -172,6 +156,9 @@ const t = TEXTS.en;
         </a>
 
       </div>
+
+      <!-- 전화번호 -->
+      <p class="mt-2 text-sm md:text-base text-white/55 font-mono">📞 010-5498-0031</p>
     </div>
   </div>
 </section>
@@ -193,9 +180,9 @@ const t = TEXTS.en;
     height: 1100px;
     background: radial-gradient(
       circle,
-      rgba(0, 212, 255, 0.38) 0%,
-      rgba(0, 212, 255, 0.14) 32%,
-      rgba(0, 212, 255, 0) 65%
+      rgba(212, 175, 55, 0.34) 0%,
+      rgba(212, 175, 55, 0.12) 32%,
+      rgba(212, 175, 55, 0) 65%
     );
     filter: blur(18px);
     animation: cta-glow-pulse 7s ease-in-out infinite;
@@ -209,7 +196,7 @@ const t = TEXTS.en;
 
   /* ===== 그라디언트 텍스트 ===== */
   .cta-gradient-text {
-    background: linear-gradient(135deg, #00D4FF 0%, #9D5CFF 100%);
+    background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -255,18 +242,18 @@ const t = TEXTS.en;
 
   /* ===== 카톡 버튼 (filled cyan) ===== */
   .magnetic-btn-kakao {
-    background: linear-gradient(135deg, #00D4FF 0%, #0090BB 100%);
+    background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
     color: #0A0A0F;
-    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.35), 0 2px 8px rgba(0, 212, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(212, 175, 55, 0.35), 0 2px 8px rgba(212, 175, 55, 0.2);
   }
 
   .magnetic-btn-kakao:hover {
-    box-shadow: 0 12px 48px rgba(0, 212, 255, 0.55), 0 4px 16px rgba(0, 212, 255, 0.3);
-    background: linear-gradient(135deg, #18E0FF 0%, #00A8D8 100%);
+    box-shadow: 0 12px 48px rgba(212, 175, 55, 0.55), 0 4px 16px rgba(212, 175, 55, 0.3);
+    background: linear-gradient(135deg, #FFDF3A 0%, #C9960F 100%);
   }
 
   .magnetic-btn-kakao:focus-visible {
-    outline: 2px solid #00D4FF;
+    outline: 2px solid #D4AF37;
     outline-offset: 3px;
   }
 
