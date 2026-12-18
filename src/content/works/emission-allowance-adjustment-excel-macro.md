@@ -1,5 +1,6 @@
 ---
 title: "배출허용량 신청서 취합 엑셀 툴"
+thumbnail: "/images/works/emission-allowance-adjustment-excel-macro.png"
 category: "VBA / 매크로"
 date: 2026-04-01
 featured: true

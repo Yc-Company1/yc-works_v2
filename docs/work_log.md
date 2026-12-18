@@ -1212,3 +1212,27 @@ CARD_WATERMARKS 업데이트:
 - 모바일(max 767px): 영상 opacity 0.18, 패딩 축소 / reduced-motion: 영상 display:none + bounce 정지
 - 검증: `npm run build` ✓ 17 pages, 에러 0건
 - 참고: 금색 Kling 영상 받으면 `/videos/yc-hero.mp4` 덮어쓰기만 하면 교체 완료
+
+## [2026-12-18] STEP 15: 썸네일 6장 적용 + 리뷰 마퀴 전환
+
+### 무엇 / 왜
+Featured 카드를 실제 작업 스크린샷으로 교체해 신뢰감↑, 리뷰 17건을 마퀴로 흘려 "실적 많다" 임팩트↑.
+
+**Part 1 — 썸네일**
+- 사전 확인: public/images/works/ 6장 PNG 모두 존재(True)
+- content.config.ts에 `thumbnail: z.string().optional()` 이미 존재 → 스키마 변경 불필요
+- 6개 works MD frontmatter에 `thumbnail` 필드 추가: tcg-commerce-platform / construction-site-erp / food-company-event-summary / nz-souvenir-pos / company-ai-assistant-rag / emission-allowance-adjustment-excel-macro
+- FeaturedWorksGrid: 기존 `{thumbnail ? <img> : placeholder}` 조건부 렌더링 → 수정 없이 자동 노출 확인(dist index.html에 6장 ref 확인)
+- works/[slug].astro: 기존 Hero 우측 hasThumbnail 로직이 이미 큰 썸네일을 노출 → 프롬프트 지침("이미 있으면 그대로 활용")대로 중복 섹션 추가하지 않음
+- works/index.astro: 카드 구조를 overflow-hidden + 상단 16:9 썸네일 영역 + 본문 패딩 분리로 재구성. thumbnail 없는 9건은 카테고리 placeholder 표시
+
+**Part 2 — 리뷰 마퀴**
+- ReviewsGrid.astro 재작성: 대표 리뷰 1건(큰 카드) + 나머지 16건 가로 무한 마퀴
+- **중요 보정**: 프롬프트 템플릿은 `review.data.quote`를 참조하나 reviews 스키마에 quote 필드가 없음(본문은 마크다운 body). → `bodyOf(review)=review.body`, `getAuthor=reviewerFull`로 교체해 빈 카드 방지
+- 대표 리뷰 선정: body에 "상위 3%" 포함(review-13) → 없으면 첫 번째. "숨고 결제인증"은 verified일 때만 표시
+- 마퀴: track width max-content, `@keyframes reviews-scroll` translateX 0→-50%(2배 복제 32카드), 60s / 모바일 45s·카드 280px
+- 호버(:hover)·터치(:active) 시 animation-play-state paused, 좌우 페이드 마스크(var(--color-base)→transparent)
+- reduced-motion: 애니메이션 정지 + overflow-x auto 수동 가로 스크롤(scroll-snap)
+- 복제본 카드 `aria-hidden="true"`(idx >= others.length)
+- CTA 버튼: 프롬프트의 인라인 onmouseover/out → `.reviews-cta:hover` CSS로 처리(인라인 핸들러 제거, 14.3과 동일 기조)
+- 검증: dist index.html에 reviews-marquee-card 32개 + 썸네일 6장 확인, `npm run build` ✓ 17 pages, 에러 0건

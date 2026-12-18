@@ -4,8 +4,11 @@
 > 매 작업 완료 시 최신 상태로 덮어쓴다.
 
 **마지막 업데이트**: 2026-12-18
-**현재 STEP**: STEP 14.3 완료 — Hero 배경 영상 풀블리드 + 투명화
+**현재 STEP**: STEP 15 완료 — 프로젝트 썸네일 6장 적용 + 리뷰 마퀴 전환
 
+> STEP 15 Part 1(썸네일): 6개 works MD에 `thumbnail` 필드 추가(tcg/construction-site-erp/food-company-event-summary/nz-souvenir-pos/company-ai-assistant-rag/emission) → FeaturedWorksGrid·상세 Hero·/works 리스트 자동 노출. `/works` 카드 상단에 16:9 썸네일 영역 신설(없는 9건은 카테고리 placeholder). 상세 페이지는 기존 Hero hasThumbnail 로직 그대로 활용(중복 섹션 미추가).
+> STEP 15 Part 2(리뷰 마퀴): ReviewsGrid 대표 1건 + 그리드 6건 → 대표 1건 + 가로 마퀴 16건(2배 복제 32카드, 60s/모바일 45s) 전환. 호버·터치 정지, 좌우 페이드 마스크, reduced-motion 시 수동 가로 스크롤. 리뷰 본문은 `review.body` 기반(스키마에 quote 필드 없음). `npm run build` ✓ 17 pages.
+>
 > STEP 14.3: HeroBrand.astro 완전 재구성. 우측 5칸 영상 카드 제거 → 섹션 배경 전체 풀블리드 영상(opacity 0.22, 모바일 0.18) + 다크 그라디언트 오버레이(텍스트 가독성) + 금색 radial 글로우(우측) + 미세 그리드. 좌측 텍스트 단일 레이아웃(max-w-4xl), h1·p에 text-shadow, 상단 뱃지·보조 CTA backdrop-blur 글래스, 하단 중앙 scroll 유도(세리프 italic). reduced-motion 시 영상 숨김. `npm run build` ✓ 17 pages.
 >
 > STEP 14.2: 폰트 시스템 세리프 중심 재설계. ① 설치 `@fontsource-variable/fraunces` + `@fontsource/noto-serif-kr`(400/500/700), 제거 `@fontsource-variable/jetbrains-mono`. ② `@theme` 폰트 토큰 재정의: `--font-sans`→Pretendard 우선, `--font-display`→"Fraunces Variable","Noto Serif KR",serif, `--font-numeric`→Manrope 유지. `:root`에 `--font-display-kr`(Noto Serif KR 우선)·`--font-label` 추가, `--font-mono-tech` 제거. ③ 전역 h1~h4 세리프(`--font-display-kr`). ④ `.section-label` 모노 대문자 → 세리프 italic 소문자 금색, 라벨 9개 Title Case 재작성(Services/By the Numbers/Selected Works/Our Platforms/Client Reviews/Our Process/Frequently Asked/Get in Touch/Business Card). ⑤ HeroBrand 뱃지 Pretendard 복귀 + h1 세리프 명시, ProcessSteps 번호 Fraunces italic, works/[slug] work-prose 제목 세리프. 본문 Pretendard·숫자 Manrope 유지. `npm run build` ✓ 17 pages.

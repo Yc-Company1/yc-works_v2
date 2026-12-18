@@ -1,5 +1,6 @@
 ---
 title: "트레이딩 카드 쇼핑몰과 라이브 개봉 서비스"
+thumbnail: "/images/works/tcg-commerce-platform.png"
 category: "소프트웨어 개발"
 date: 2026-06-01
 featured: true

@@ -1,5 +1,6 @@
 ---
 title: "뉴질랜드 기념품 매장 POS·재고관리"
+thumbnail: "/images/works/nz-souvenir-pos.png"
 category: "소프트웨어 개발"
 date: 2026-09-01
 featured: true

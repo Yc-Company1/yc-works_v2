@@ -6,86 +6,179 @@ const sorted = [...allReviews].sort((a, b) => (a.data.order ?? 999) - (b.data.or
 
 // 리뷰 본문은 마크다운 body (schema에 quote 필드 없음)
 const bodyOf = (review: any) => (review.body ?? "").trim();
+const getAuthor = (review: any) => review.data.reviewerFull ?? review.data.reviewerInitial ?? "익명";
 
 // 대표 리뷰: "상위 3%" 포함된 것 (없으면 첫 번째)
 const featured = sorted.find((r) => bodyOf(r).includes("상위 3%")) ?? sorted[0];
-const regular = sorted.filter((r) => r.id !== featured?.id).slice(0, 6);
+const others = sorted.filter((r) => r.id !== featured?.id);
+
+// 마퀴 끊김 없는 loop 위해 2배 복제
+const marqueeReviews = [...others, ...others];
 ---
 
 <section
   id="reviews-grid"
-  class="w-full bg-[var(--color-base)] py-20 md:py-28 lg:py-32"
+  class="w-full bg-[var(--color-base)] py-20 md:py-28 lg:py-32 overflow-hidden"
 >
   <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20">
     <div class="mb-12 md:mb-16">
       <span class="section-label">Client Reviews</span>
-      <h2 class="text-3xl md:text-4xl xl:text-5xl font-display font-bold text-white leading-tight">
+      <h2 class="text-3xl md:text-4xl xl:text-5xl font-bold text-white leading-tight">
         함께 일한 분들의 <span style="color: #FFB800;">★ 5.0 후기</span>.
       </h2>
-      <p class="mt-3 text-base md:text-lg text-white/60">
-        숨고에서 남겨주신 의뢰인들의 이야기입니다. (전체 17건)
+      <p class="mt-3 text-base md:text-lg" style="color: rgba(255,255,255,0.72);">
+        숨고에서 남겨주신 의뢰인 17분의 이야기입니다. 마우스를 올리면 흐름이 멈춥니다.
       </p>
     </div>
 
+    {/* 대표 리뷰 (큰 카드) */}
     {featured && (
       <div
-        class="mb-6 md:mb-8 p-8 md:p-10 lg:p-12 rounded-2xl bg-gradient-to-br from-[#12121A] to-[#1A1A26] border border-[#FFB800]/20 border-l-4 border-l-[#FFB800]"
+        class="mb-12 md:mb-16 p-8 md:p-10 lg:p-12 rounded-2xl bg-gradient-to-br from-[#12121A] to-[#1A1A26] border border-[#FFB800]/20 border-l-4 border-l-[#FFB800]"
       >
         <div class="flex items-center gap-3 mb-6">
           <span class="text-[#FFB800] text-xl">★★★★★</span>
-          <span class="text-sm md:text-base" style="color: rgba(255, 255, 255, 0.6);">{featured.data.category ?? "소프트웨어 개발"}</span>
+          <span class="text-sm md:text-base" style="color: rgba(255,255,255,0.65);">
+            {featured.data.category ?? "소프트웨어 개발"}
+          </span>
         </div>
-        <blockquote class="text-xl md:text-2xl xl:text-3xl font-display font-light text-white leading-relaxed mb-8">
+        <blockquote
+          class="text-xl md:text-2xl xl:text-3xl font-light text-white leading-relaxed mb-8"
+          style="font-family: var(--font-display-kr);"
+        >
           "{bodyOf(featured)}"
         </blockquote>
-        <div class="flex flex-wrap items-center gap-3 text-sm md:text-base" style="color: rgba(255, 255, 255, 0.7);">
-          <span class="font-bold">{featured.data.reviewerFull}</span>
+        <div class="flex flex-wrap items-center gap-3 text-sm md:text-base" style="color: rgba(255,255,255,0.72);">
+          <span class="font-bold">{getAuthor(featured)}</span>
           {featured.data.verified && (
             <>
-              <span>·</span>
+              <span style="color: rgba(255,255,255,0.3);">·</span>
               <span>숨고 결제인증</span>
             </>
           )}
           {featured.data.date && (
             <>
-              <span>·</span>
+              <span style="color: rgba(255,255,255,0.3);">·</span>
               <span>{featured.data.date}</span>
             </>
           )}
         </div>
       </div>
     )}
+  </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-      {regular.map((review) => (
-        <div class="p-6 rounded-xl bg-[#12121A] border border-white/[0.06]">
-          <div class="flex items-center gap-2 mb-4">
+  {/* 마퀴 영역 (full-bleed, overflow 처리) */}
+  <div class="reviews-marquee-wrapper relative">
+    {/* 좌우 페이드 마스크 */}
+    <div class="reviews-marquee-mask absolute top-0 left-0 bottom-0 w-24 md:w-32 z-10 pointer-events-none"
+         style="background: linear-gradient(90deg, var(--color-base) 0%, transparent 100%);" aria-hidden="true"></div>
+    <div class="reviews-marquee-mask absolute top-0 right-0 bottom-0 w-24 md:w-32 z-10 pointer-events-none"
+         style="background: linear-gradient(-90deg, var(--color-base) 0%, transparent 100%);" aria-hidden="true"></div>
+
+    <div class="reviews-marquee-track flex gap-4 md:gap-5 py-4">
+      {marqueeReviews.map((review, idx) => (
+        <article
+          class="reviews-marquee-card shrink-0 w-[320px] md:w-[380px] p-6 rounded-xl bg-[#12121A] border border-white/[0.08]"
+          aria-hidden={idx >= others.length ? "true" : undefined}
+        >
+          <div class="flex items-center gap-2 mb-3">
             <span class="text-[#FFB800] text-sm">★★★★★</span>
-            <span class="text-xs" style="font-family: var(--font-numeric); color: rgba(255, 255, 255, 0.6);">{(review.data.rating ?? 5).toFixed(1)}</span>
+            <span class="text-xs" style="color: rgba(255,255,255,0.5);">{review.data.category ?? "-"}</span>
           </div>
-          <p class="text-sm md:text-base leading-relaxed mb-6 line-clamp-4" style="color: rgba(255, 255, 255, 0.82);">
-            {bodyOf(review)}
+          <p class="text-sm md:text-base leading-relaxed mb-5 line-clamp-4" style="color: rgba(255,255,255,0.85);">
+            "{bodyOf(review)}"
           </p>
-          <div class="flex items-center justify-between text-xs md:text-sm" style="color: rgba(255, 255, 255, 0.6);">
-            <span>{review.data.reviewerFull}</span>
+          <div class="flex items-center justify-between text-xs md:text-sm pt-3 border-t border-white/[0.06]" style="color: rgba(255,255,255,0.55);">
+            <span class="font-bold" style="color: rgba(255,255,255,0.8);">{getAuthor(review)}</span>
             {review.data.date && <span>{review.data.date}</span>}
           </div>
-        </div>
+        </article>
       ))}
     </div>
+  </div>
 
-    <div class="mt-10 md:mt-12 text-center">
-      <a
-        href="https://open.kakao.com/o/sEe0gGwi"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/[0.05] text-white border border-white/[0.12] font-bold hover:bg-white/[0.08] hover:border-[#D4AF37]/40 transition"
-      >
-        비슷한 작업 카톡으로 상담하기
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
+  <div class="mx-auto max-w-7xl xl:max-w-[1400px] px-6 md:px-10 lg:px-16 xl:px-20 mt-12 md:mt-16 text-center">
+    <a
+      href="https://open.kakao.com/o/sEe0gGwi"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="reviews-cta inline-flex items-center gap-2 px-6 py-4 rounded-xl text-white border border-white/[0.12] font-bold transition"
+      style="background: rgba(255,255,255,0.05);"
+    >
+      비슷한 작업 카톡으로 상담하기
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
   </div>
 </section>
+
+<style>
+  /* ========== 마퀴 애니메이션 ========== */
+  .reviews-marquee-wrapper {
+    width: 100%;
+  }
+
+  .reviews-marquee-track {
+    animation: reviews-scroll 60s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes reviews-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);  /* 복제본 2배이므로 50%까지 */
+    }
+  }
+
+  /* 호버 시 멈춤 (데스크톱) */
+  .reviews-marquee-wrapper:hover .reviews-marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* 터치 시 멈춤 (모바일) */
+  .reviews-marquee-wrapper:active .reviews-marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* 카드 hover 효과 */
+  .reviews-marquee-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .reviews-marquee-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 184, 0, 0.3);
+  }
+
+  /* CTA hover */
+  .reviews-cta:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  /* 모바일: 마퀴 속도 조정 */
+  @media (max-width: 767px) {
+    .reviews-marquee-track {
+      animation-duration: 45s;
+    }
+    .reviews-marquee-card {
+      width: 280px;
+    }
+  }
+
+  /* prefers-reduced-motion: 마퀴 정지, 가로 스크롤로 전환 */
+  @media (prefers-reduced-motion: reduce) {
+    .reviews-marquee-wrapper {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .reviews-marquee-track {
+      animation: none;
+    }
+    .reviews-marquee-card {
+      scroll-snap-align: start;
+    }
+  }
+</style>

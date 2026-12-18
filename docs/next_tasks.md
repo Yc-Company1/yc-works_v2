@@ -557,3 +557,20 @@ git push -u origin main
 
 **완료 조건**: 우측 영상 카드 소멸 + 배경 풀블리드 영상 시네마틱 통일감 + 영상 위 텍스트 가독성. ✅
 **남은 확인 (형님)**: 로컬 `npm run dev` 데스크톱/모바일 가독성 체크(영상 밝기 조정 필요 시 opacity/brightness 튜닝) → push
+
+---
+
+## STEP 15: 썸네일 6장 적용 + 리뷰 마퀴 전환 ✅
+
+- [x] 사전 확인: public/images/works/ 6장 PNG 존재
+- [x] Part 1 — 6개 works MD에 thumbnail 필드 추가 (스키마는 이미 지원)
+- [x] Part 1 — FeaturedWorksGrid 자동 노출 확인 / works/index 카드 16:9 썸네일 영역 신설
+- [x] Part 1 — 상세 페이지는 기존 Hero hasThumbnail 로직 활용(중복 섹션 미추가)
+- [x] Part 2 — ReviewsGrid 대표 1건 + 16건 가로 마퀴(2배 복제 32카드, 60s/모바일 45s)
+- [x] Part 2 — 호버·터치 정지 + 좌우 페이드 마스크 + reduced-motion 수동 스크롤
+- [x] Part 2 — review.body 기반으로 보정(스키마에 quote 없음), 복제 카드 aria-hidden
+- [x] `npm run build` ✓ 17 pages, 에러 0건
+- [x] docs 3파일 갱신 + 형님 보고
+
+**완료 조건**: Featured·리스트 썸네일 노출 + 리뷰 16건 마퀴(호버 정지). ✅
+**남은 확인 (형님)**: 로컬 `npm run dev`에서 썸네일 6장/상세 썸네일/리뷰 마퀴 흐름·호버정지 확인 → push

@@ -1,5 +1,6 @@
 ---
 title: "공사현장 회계·자재매입 관리 시스템"
+thumbnail: "/images/works/construction-site-erp.png"
 category: "소프트웨어 개발"
 date: 2026-10-14
 featured: true

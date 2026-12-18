@@ -1,5 +1,6 @@
 ---
 title: "식품 기업 고객센터 이벤트 정리 시스템"
+thumbnail: "/images/works/food-company-event-summary.png"
 category: "자동화"
 date: 2026-05-01
 featured: true

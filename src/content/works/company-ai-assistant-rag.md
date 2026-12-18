@@ -1,5 +1,6 @@
 ---
 title: "사내 문서 AI 비서"
+thumbnail: "/images/works/company-ai-assistant-rag.png"
 category: "소프트웨어 개발"
 date: 2026-03-01
 featured: true
